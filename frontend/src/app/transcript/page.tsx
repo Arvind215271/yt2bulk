@@ -10,6 +10,10 @@ export default function TranscriptPage() {
   const [output, setOutput] = useState<any>(null);
   const [error, setError] = useState<string | null>(null);
 
+  type PreflightStatus = 'idle' | 'checking' | 'allowed' | 'rejected' | 'error';
+  const [preflightStatus, setPreflightStatus] = useState<PreflightStatus>('idle');
+  const [preflightReason, setPreflightReason] = useState<string | null>(null);
+
   const abortControllerRef = React.useRef<AbortController | null>(null);
 
   const handleCancel = () => {
@@ -21,6 +25,32 @@ export default function TranscriptPage() {
     setError('Request cancelled by user.');
   };
 
+  const runPreflight = async (list: string[]) => {
+    setPreflightStatus('checking');
+    setPreflightReason(null);
+    try {
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080';
+      const res = await fetch(`${apiUrl}/preflight`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ resourceType: 'transcript', expectedResources: list.length }),
+      });
+      const data = await res.json();
+      if (res.ok && data.isAdmitted) {
+        setPreflightStatus('allowed');
+        return true;
+      } else {
+        setPreflightStatus('rejected');
+        setPreflightReason(data.reason || 'Admission denied');
+        return false;
+      }
+    } catch (err) {
+      setPreflightStatus('error');
+      setPreflightReason('Preflight check failed.');
+      return false;
+    }
+  };
+
   const handleFetchTranscript = async (e: React.FormEvent) => {
     e.preventDefault();
     const list = inputs.split('\n').map(s => s.trim()).filter(Boolean);
@@ -29,6 +59,23 @@ export default function TranscriptPage() {
       return;
     }
 
+    // Prevent duplicate/concurrent submissions during checking or loading
+    if (preflightStatus === 'checking' || loading) return;
+
+    // If already allowed, proceed directly
+    if (preflightStatus === 'allowed') {
+      await performFetch(list);
+      return;
+    }
+
+    // Run preflight check first
+    const admitted = await runPreflight(list);
+    if (admitted) {
+      await performFetch(list);
+    }
+  };
+
+  const performFetch = async (list: string[]) => {
     setLoading(true);
     setError(null);
     setOutput(null);
@@ -61,6 +108,7 @@ export default function TranscriptPage() {
     } finally {
       setLoading(false);
       abortControllerRef.current = null;
+      setPreflightStatus('idle'); // Reset after fetch completion
     }
   };
 
@@ -84,7 +132,11 @@ export default function TranscriptPage() {
             </p>
             <textarea
               value={inputs}
-              onChange={(e) => setInputs(e.target.value)}
+              onChange={(e) => {
+                setInputs(e.target.value);
+                setPreflightStatus('idle');
+                setPreflightReason(null);
+              }}
               placeholder="https://www.youtube.com/watch?v=..."
               style={{
                 width: '100%',
@@ -105,7 +157,7 @@ export default function TranscriptPage() {
             <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
               <button
                 type="submit"
-                disabled={loading}
+                disabled={loading || preflightStatus === 'checking'}
                 style={{
                   backgroundColor: theme.colors.primaryRed,
                   color: '#ffffff',
@@ -115,15 +167,15 @@ export default function TranscriptPage() {
                   fontWeight: 700,
                   fontSize: '1rem',
                   cursor: 'pointer',
-                  opacity: loading ? 0.7 : 1,
+                  opacity: (loading || preflightStatus === 'checking') ? 0.7 : 1,
                   display: 'flex',
                   alignItems: 'center',
                   gap: '0.75rem',
                   boxShadow: `0 4px 14px ${theme.colors.accentGlow}`
                 }}
               >
-                {loading && <div style={{ width: '1rem', height: '1rem', border: '2px solid rgba(255,255,255,0.3)', borderTopColor: '#fff', borderRadius: '50%', animation: 'spin 0.8s infinite linear' }}></div>}
-                <span>Fetch Transcripts</span>
+                {(loading || preflightStatus === 'checking') && <div style={{ width: '1rem', height: '1rem', border: '2px solid rgba(255,255,255,0.3)', borderTopColor: '#fff', borderRadius: '50%', animation: 'spin 0.8s infinite linear' }}></div>}
+                <span>{preflightStatus === 'checking' ? 'Checking Preflight...' : 'Fetch Transcripts'}</span>
               </button>
 
               {loading && (
@@ -147,6 +199,18 @@ export default function TranscriptPage() {
             </div>
           </div>
         </form>
+
+        {preflightStatus === 'checking' && (
+          <div style={{ backgroundColor: 'rgba(255, 165, 0, 0.1)', border: `1px solid rgba(255, 165, 0, 0.4)`, borderRadius: '6px', padding: '1rem', color: '#ffa500' }}>
+            <strong>Preflight:</strong> Checking request limits and admissibility...
+          </div>
+        )}
+
+        {(preflightStatus === 'rejected' || preflightStatus === 'error') && (
+          <div style={{ backgroundColor: 'rgba(255, 30, 30, 0.1)', border: `1px solid ${theme.colors.primaryRed}`, borderRadius: '6px', padding: '1rem', color: theme.colors.primaryRed }}>
+            <strong>{preflightStatus === 'rejected' ? 'Preflight Rejected:' : 'Preflight Error:'}</strong> {preflightReason || 'Request cannot be processed.'}
+          </div>
+        )}
 
         {error && (
           <div style={{ backgroundColor: 'rgba(255, 30, 30, 0.1)', border: `1px solid ${theme.colors.primaryRed}`, borderRadius: '6px', padding: '1rem', color: theme.colors.primaryRed }}>

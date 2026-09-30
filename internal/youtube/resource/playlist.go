@@ -56,13 +56,13 @@ func ProcessPlaylistWithStats(
 
 	// 1. Fetch playlist items with stats
 	items, metaStats, err := metadataService.GetPlaylistItemsWithStats(ctx, playlistID, metadata.ProviderYTDLP)
-	resourceStats.Metadata.Add(metaStats)
+	resourceStats.Playlist.Metadata.Add(metaStats)
 	if err != nil {
 		if ctx.Err() != nil && logger != nil {
 			logger.Warn("playlist items fetch failed during cancellation (ytdlp)", "playlistID", playlistID, "error", err)
 		}
 		items, metaStats, err = metadataService.GetPlaylistItemsWithStats(ctx, playlistID, metadata.ProviderAPI)
-		resourceStats.Metadata.Add(metaStats)
+		resourceStats.Playlist.Metadata.Add(metaStats)
 		if err != nil {
 			if ctx.Err() != nil && logger != nil {
 				logger.Warn("playlist items fetch failed during cancellation (api)", "playlistID", playlistID, "error", err)

@@ -4,6 +4,7 @@ package youtubeapi
 
 import (
 	"context"
+	"errors"
 
 	"github.com/Arvind215271/askito/internal/logger"
 	youtube "github.com/Arvind215271/askito/internal/youtube"
@@ -14,6 +15,8 @@ type Provider struct {
 	client *Client
 	logger *logger.Logger
 }
+
+var ErrClientNil = youtube.Err.Video.FetchFailed().Wrap(errors.New("youtube api client is nil"))
 
 func NewProvider(
 	client *Client,
@@ -30,6 +33,10 @@ func (p *Provider) GetPlaylistMetadata(
 	playlistID string,
 	st *stats.MetadataStats,
 ) (youtube.Playlist, error) {
+	if p == nil || p.client == nil {
+		return youtube.Playlist{}, youtube.Err.Playlist.FetchFailed().Wrap(errors.New("youtube api provider or client is nil"))
+	}
+
 	if st != nil {
 		st.APIRequests++
 		st.CacheMisses++
@@ -78,6 +85,10 @@ func (p *Provider) GetVideo(
 	videoID string,
 	st *stats.MetadataStats,
 ) (youtube.Video, error) {
+	if p == nil || p.client == nil {
+		return youtube.Video{}, youtube.Err.Video.FetchFailed().Wrap(errors.New("youtube api provider or client is nil"))
+	}
+
 	if st != nil {
 		st.APIRequests++
 		st.CacheMisses++
@@ -106,6 +117,10 @@ func (p *Provider) GetPlaylistItems(
 	playlistID string,
 	st *stats.MetadataStats,
 ) ([]youtube.PlaylistItem, error) {
+	if p == nil || p.client == nil {
+		return nil, youtube.Err.Playlist.FetchFailed().Wrap(errors.New("youtube api provider or client is nil"))
+	}
+
 	if st != nil {
 		st.APIRequests++
 		st.CacheMisses++

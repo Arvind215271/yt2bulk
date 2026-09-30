@@ -10,6 +10,7 @@ import (
 	"github.com/Arvind215271/askito/internal/youtube"
 	"github.com/Arvind215271/askito/internal/youtube/description"
 	"github.com/Arvind215271/askito/internal/youtube/metadata"
+	"github.com/Arvind215271/askito/internal/youtube/planner"
 	"github.com/Arvind215271/askito/internal/youtube/signal"
 	"github.com/Arvind215271/askito/internal/youtube/stats"
 	"github.com/Arvind215271/askito/internal/youtube/subtitle"
@@ -118,128 +119,116 @@ func (s *Service) ProcessResourceWithStats(
 
 	plan := rc.Request.ExecutionPlan
 
-	// 1. Metadata Stage
-	if ctx.Err() != nil {
-		if s.logger != nil {
-			s.logger.Debug("pipeline stage skipped due to cancellation", "videoID", videoID, "stage", "metadata", "error", ctx.Err())
-		}
-		if faultTolerant {
-			return video, pipelineStats
-		}
-		return nil, pipelineStats
-	}
-	if plan.NeedsMetadata() {
-		metaStats, err := ProcessMetadata(ctx, rc, s.metadataService)
-		pipelineStats.Metadata.Add(metaStats)
-		if err != nil {
-			if ctx.Err() != nil {
-				if s.logger != nil {
-					s.logger.Warn("metadata operation failed during cancellation", "videoID", videoID, "error", err)
-				}
-			} else {
-				s.logError("metadata processing failed", "videoID", videoID, "error", err)
+	var trans *transcript.Transcript
+
+	for _, stage := range plan.Stages {
+		// Context check before each stage execution
+		if ctx.Err() != nil {
+			if s.logger != nil {
+				s.logger.Debug("pipeline stage skipped due to cancellation", "videoID", videoID, "stage", string(stage), "error", ctx.Err())
 			}
 			if faultTolerant {
-				video.Errors = append(video.Errors, youtube.Error{Message: fmt.Sprintf("metadata fetch failed: %s", cleanErrorMessage(err))})
 				return video, pipelineStats
 			}
 			return nil, pipelineStats
-		} else if ctx.Err() != nil && s.logger != nil {
-			s.logger.Debug("metadata operation finished successfully during cancellation", "videoID", videoID)
 		}
-	}
 
-	// 2. Description Stage
-	if ctx.Err() != nil {
-		if s.logger != nil {
-			s.logger.Debug("pipeline stage skipped due to cancellation", "videoID", videoID, "stage", "description", "error", ctx.Err())
-		}
-		if faultTolerant {
-			return video, pipelineStats
-		}
-		return nil, pipelineStats
-	}
-	if plan.NeedsDescription() {
-		err := ProcessDescription(ctx, rc, s.descriptionService)
-		if err != nil {
-			if ctx.Err() != nil {
-				if s.logger != nil {
-					s.logger.Warn("description operation failed during cancellation", "videoID", videoID, "error", err)
-				}
-			} else {
-				s.logError("description processing failed", "videoID", videoID, "error", err)
-			}
-			if faultTolerant {
-				video.Errors = append(video.Errors, youtube.Error{Message: fmt.Sprintf("description processing failed: %s", cleanErrorMessage(err))})
-			} else {
-				return nil, pipelineStats
-			}
-		} else if ctx.Err() != nil && s.logger != nil {
-			s.logger.Debug("description operation finished successfully during cancellation", "videoID", videoID)
-		}
-	}
+		switch stage {
+		case planner.StagePlaylistItems:
+			// Playlist items stage is handled at resource/playlist batch level, but if present in plan, skip or handle safely.
+			continue
 
-	// 3. Subtitle + Transcript Stage
-	if ctx.Err() != nil {
-		if s.logger != nil {
-			s.logger.Debug("pipeline stage skipped due to cancellation", "videoID", videoID, "stage", "subtitle_transcript", "error", ctx.Err())
-		}
-		if faultTolerant {
-			return video, pipelineStats
-		}
-		return nil, pipelineStats
-	}
-	var trans *transcript.Transcript
-	if plan.NeedsSubtitle() || plan.NeedsTranscript() || plan.NeedsSignal() {
-		var subStats stats.SubtitleStats
-		var err error
-		trans, subStats, err = ProcessSubtitleAndTranscript(ctx, rc, s.subtitleService, s.transcriptService)
-		pipelineStats.Subtitle.Add(subStats)
-		if err != nil {
-			if ctx.Err() != nil {
-				if s.logger != nil {
-					s.logger.Warn("subtitle/transcript operation failed during cancellation", "videoID", videoID, "error", err)
+		case planner.StageMetadata:
+			metaStats, err := ProcessMetadata(ctx, rc, s.metadataService)
+			pipelineStats.Metadata.Add(metaStats)
+			if err != nil {
+				if ctx.Err() != nil {
+					if s.logger != nil {
+						s.logger.Warn("metadata operation failed during cancellation", "videoID", videoID, "error", err)
+					}
+				} else {
+					s.logError("metadata processing failed", "videoID", videoID, "error", err)
 				}
-			} else {
-				s.logError("subtitle/transcript processing failed", "videoID", videoID, "error", err)
-			}
-			if faultTolerant {
-				video.Errors = append(video.Errors, youtube.Error{Message: fmt.Sprintf("subtitle/transcript processing failed: %s", cleanErrorMessage(err))})
-			} else {
+				if faultTolerant {
+					video.Errors = append(video.Errors, youtube.Error{Message: fmt.Sprintf("metadata fetch failed: %s", cleanErrorMessage(err))})
+					return video, pipelineStats
+				}
 				return nil, pipelineStats
+			} else if ctx.Err() != nil && s.logger != nil {
+				s.logger.Debug("metadata operation finished successfully during cancellation", "videoID", videoID)
 			}
-		} else if ctx.Err() != nil && s.logger != nil {
-			s.logger.Debug("subtitle/transcript operation finished successfully during cancellation", "videoID", videoID)
-		}
-	}
 
-	// 4. Signal Stage
-	if ctx.Err() != nil {
-		if s.logger != nil {
-			s.logger.Debug("pipeline stage skipped due to cancellation", "videoID", videoID, "stage", "signal", "error", ctx.Err())
-		}
-		if faultTolerant {
-			return video, pipelineStats
-		}
-		return nil, pipelineStats
-	}
-	if plan.NeedsSignal() && trans != nil {
-		err := ProcessSignal(ctx, rc, s.signalService, trans)
-		if err != nil {
-			if ctx.Err() != nil {
-				if s.logger != nil {
-					s.logger.Warn("signal operation failed during cancellation", "videoID", videoID, "error", err)
+		case planner.StageDescription:
+			err := ProcessDescription(ctx, rc, s.descriptionService)
+			if err != nil {
+				if ctx.Err() != nil {
+					if s.logger != nil {
+						s.logger.Warn("description operation failed during cancellation", "videoID", videoID, "error", err)
+					}
+				} else {
+					s.logError("description processing failed", "videoID", videoID, "error", err)
 				}
-			} else {
-				s.logError("signal processing failed", "videoID", videoID, "error", err)
+				if faultTolerant {
+					video.Errors = append(video.Errors, youtube.Error{Message: fmt.Sprintf("description processing failed: %s", cleanErrorMessage(err))})
+				} else {
+					return nil, pipelineStats
+				}
+			} else if ctx.Err() != nil && s.logger != nil {
+				s.logger.Debug("description operation finished successfully during cancellation", "videoID", videoID)
 			}
-			if faultTolerant {
-				video.Errors = append(video.Errors, youtube.Error{Message: fmt.Sprintf("signal processing failed: %s", cleanErrorMessage(err))})
-			} else {
-				return nil, pipelineStats
+
+		case planner.StageSubtitle, planner.StageTranscript:
+			// ProcessSubtitleAndTranscript handles both subtitle and transcript stages.
+			// To ensure stats are aggregated exactly once per stage execution, we avoid duplicate processing if both stages are present in plan.
+			// Since StageSubtitle and StageTranscript may both be present, we execute them together upon encountering the first one (or Subtitle).
+			// Wait, let's check if we've already processed subtitle/transcript. Let's use a boolean flag or handle them cleanly.
+			// Actually, let's see how they were handled previously. Previously, if plan.NeedsSubtitle() || plan.NeedsTranscript() || plan.NeedsSignal() ran ProcessSubtitleAndTranscript once.
+			// If plan has StageSubtitle or StageTranscript, let's process subtitle/transcript if not already processed.
+			// Let's check if trans is already fetched or if we can handle them when StageSubtitle is encountered (or whichever comes first).
+			// Since OrderedStages puts StageSubtitle before StageTranscript, handling it on StageSubtitle (or checking if trans == nil) is extremely robust.
+			if trans == nil && (plan.NeedsSubtitle() || plan.NeedsTranscript() || plan.NeedsSignal()) {
+				var subStats stats.SubtitleStats
+				var err error
+				trans, subStats, err = ProcessSubtitleAndTranscript(ctx, rc, s.subtitleService, s.transcriptService)
+				pipelineStats.Subtitle.Add(subStats)
+				if err != nil {
+					if ctx.Err() != nil {
+						if s.logger != nil {
+							s.logger.Warn("subtitle/transcript operation failed during cancellation", "videoID", videoID, "error", err)
+						}
+					} else {
+						s.logError("subtitle/transcript processing failed", "videoID", videoID, "error", err)
+					}
+					if faultTolerant {
+						video.Errors = append(video.Errors, youtube.Error{Message: fmt.Sprintf("subtitle/transcript processing failed: %s", cleanErrorMessage(err))})
+					} else {
+						return nil, pipelineStats
+					}
+				} else if ctx.Err() != nil && s.logger != nil {
+					s.logger.Debug("subtitle/transcript operation finished successfully during cancellation", "videoID", videoID)
+				}
 			}
-		} else if ctx.Err() != nil && s.logger != nil {
-			s.logger.Debug("signal operation finished successfully during cancellation", "videoID", videoID)
+
+		case planner.StageSignal:
+			if trans != nil {
+				err := ProcessSignal(ctx, rc, s.signalService, trans)
+				if err != nil {
+					if ctx.Err() != nil {
+						if s.logger != nil {
+							s.logger.Warn("signal operation failed during cancellation", "videoID", videoID, "error", err)
+						}
+					} else {
+						s.logError("signal processing failed", "videoID", videoID, "error", err)
+					}
+					if faultTolerant {
+						video.Errors = append(video.Errors, youtube.Error{Message: fmt.Sprintf("signal processing failed: %s", cleanErrorMessage(err))})
+					} else {
+						return nil, pipelineStats
+					}
+				} else if ctx.Err() != nil && s.logger != nil {
+					s.logger.Debug("signal operation finished successfully during cancellation", "videoID", videoID)
+				}
+			}
 		}
 	}
 

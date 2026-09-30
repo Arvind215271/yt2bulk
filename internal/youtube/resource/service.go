@@ -132,13 +132,13 @@ func (s *Service) ProcessResourcesWithStats(
 					return
 				}
 				res = youtube.Resource{
-					ID:       inp.ID,
-					Type:     youtube.ResourceTypePlaylist,
+					Identity: youtube.NewPlaylistIdentity(inp.ID),
 					Playlist: playlist,
 				}
 				localProcessStats.VideosProcessed += playlistResStats.VideosProcessed
 				localProcessStats.Metadata.Add(playlistResStats.Metadata)
 				localProcessStats.Subtitle.Add(playlistResStats.Subtitle)
+				localProcessStats.Playlist.Add(playlistResStats.Playlist)
 				if len(playlist.Errors) > 0 {
 					localProcessStats.ResourceFailures++
 				} else {
@@ -160,9 +160,8 @@ func (s *Service) ProcessResourcesWithStats(
 					return
 				}
 				res = youtube.Resource{
-					ID:    inp.ID,
-					Type:  youtube.ResourceTypeVideo,
-					Video: video,
+					Identity: youtube.NewVideoIdentity(inp.ID),
+					Video:    video,
 				}
 				localProcessStats.VideosProcessed += videoResStats.VideosProcessed
 				localProcessStats.Metadata.Add(videoResStats.Metadata)
@@ -183,6 +182,7 @@ func (s *Service) ProcessResourcesWithStats(
 			processStats.VideosProcessed += localProcessStats.VideosProcessed
 			processStats.Metadata.Add(localProcessStats.Metadata)
 			processStats.Subtitle.Add(localProcessStats.Subtitle)
+			processStats.Playlist.Add(localProcessStats.Playlist)
 			mu.Unlock()
 		}(i, inputItem)
 	}

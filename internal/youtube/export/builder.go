@@ -95,7 +95,7 @@ func BuildResource(
 	var data ExportData
 	var err error
 
-	switch resource.Type {
+	switch resource.Identity.Type {
 	case youtube.ResourceTypePlaylist:
 		if resource.Playlist != nil {
 			data, err = BuildPlaylist(*resource.Playlist, planner)
@@ -116,8 +116,8 @@ func BuildResource(
 		data = make(ExportData)
 	}
 
-	data["id"] = resource.ID
-	data["type"] = resource.Type
+	data["id"] = resource.Identity.ID
+	data["type"] = resource.Identity.Type
 
 	return data, nil
 }

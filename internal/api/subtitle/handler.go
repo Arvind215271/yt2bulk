@@ -7,6 +7,7 @@ import (
 	"net/http"
 
 	"github.com/Arvind215271/askito/internal/youtube"
+	"github.com/Arvind215271/askito/internal/youtube/export"
 	"github.com/Arvind215271/askito/internal/youtube/fields"
 	youtubeurl "github.com/Arvind215271/askito/internal/youtube/input"
 	"github.com/Arvind215271/askito/internal/youtube/pipeline"
@@ -14,13 +15,12 @@ import (
 	"github.com/Arvind215271/askito/internal/youtube/resource"
 	"github.com/Arvind215271/askito/internal/youtube/subtitle"
 	"github.com/labstack/echo/v5"
-	"github.com/Arvind215271/askito/internal/youtube/export"
 )
 
 type Handler struct {
 	resourceService *resource.Service
 	subtitleService *subtitle.SubtitleService
-	exportService *export.Service
+	exportService   *export.Service
 }
 
 func NewHandler(
@@ -31,7 +31,7 @@ func NewHandler(
 	return &Handler{
 		resourceService: resourceService,
 		subtitleService: subtitleService,
-		exportService: exportService,
+		exportService:   exportService,
 	}
 }
 
@@ -73,7 +73,7 @@ func (h *Handler) GetSubtitleOptions(c *echo.Context) error {
 	data, err := h.exportService.ExportBatchResource(resources, export.FormatJSON, fieldPlanner)
 	if err != nil {
 		return err
-	}	
+	}
 
 	contentType := "application/json"
 
@@ -161,7 +161,7 @@ func (h *Handler) DownloadSubtitle(c *echo.Context) error {
 	var files []subFile
 
 	for _, res := range resources {
-		if res.Type == youtube.ResourceTypeVideo && res.Video != nil {
+		if res.Type() == youtube.ResourceTypeVideo && res.Video != nil {
 			v := res.Video
 			downloadReq, err := h.subtitleService.ResolveDownloadRequest(v.SubtitleMetadata, preferences, format)
 			if err == nil {
@@ -172,7 +172,7 @@ func (h *Handler) DownloadSubtitle(c *echo.Context) error {
 					files = append(files, subFile{name: filename, content: subRes.Content})
 				}
 			}
-		} else if res.Type == youtube.ResourceTypePlaylist && res.Playlist != nil {
+		} else if res.Type() == youtube.ResourceTypePlaylist && res.Playlist != nil {
 			p := res.Playlist
 			for idx, v := range p.Videos {
 				downloadReq, err := h.subtitleService.ResolveDownloadRequest(v.SubtitleMetadata, preferences, format)

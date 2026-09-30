@@ -10,15 +10,15 @@ import (
 	"strings"
 
 	"github.com/Arvind215271/askito/internal/cache"
-	"github.com/Arvind215271/askito/internal/youtube/export"
 	"github.com/Arvind215271/askito/internal/logger"
 	"github.com/Arvind215271/askito/internal/youtube"
+	"github.com/Arvind215271/askito/internal/youtube/description"
+	"github.com/Arvind215271/askito/internal/youtube/export"
+	youtubeurl "github.com/Arvind215271/askito/internal/youtube/input"
 	"github.com/Arvind215271/askito/internal/youtube/metadata"
 	"github.com/Arvind215271/askito/internal/youtube/metadata/ytdlp/python"
-	"github.com/Arvind215271/askito/internal/youtube/transcript"
-	youtubeurl "github.com/Arvind215271/askito/internal/youtube/input"
-	"github.com/Arvind215271/askito/internal/youtube/description"
 	"github.com/Arvind215271/askito/internal/youtube/subtitle"
+	"github.com/Arvind215271/askito/internal/youtube/transcript"
 
 	debugvideo "github.com/Arvind215271/askito/debug/testing/video"
 )
@@ -90,7 +90,7 @@ random garbage text
 			log.Error(
 				"failed to parse input",
 				"error",
-				result.Error,
+				result.Error.Error(),
 			)
 
 			continue
@@ -322,7 +322,6 @@ func debugPlaylist(
 		)
 	}
 
-
 	aiText := buildPlaylistAIText(
 		playlist,
 	)
@@ -384,7 +383,7 @@ func debugVideo(
 	fmt.Println("Duration   :", video.Duration)
 	fmt.Println("Views      :", video.ViewCount)
 	fmt.Println("Channel    :", video.ChannelTitle)
-	
+
 	// Transcript fetch
 	subService := subtitle.NewSubtitleService(cacheManager, log, pythonPool)
 	result, err := subService.DownloadSubtitle(ctx, subtitle.DownloadRequest{
@@ -474,10 +473,9 @@ func debugVideo(
 
 	err = debugvideo.DebugWindowTranscript(video)
 	if err != nil {
-		log.Error("Window Word Stats Signal failed", err)
+		log.Error("Window Word Stats Signal failed", "error", err)
 	}
 }
-
 
 func printSize(
 	name string,
@@ -492,7 +490,6 @@ func printSize(
 		float64(len(b))/1024,
 	)
 }
-
 
 func saveFile(
 	path string,
@@ -512,7 +509,6 @@ func saveFile(
 		0644,
 	)
 }
-
 
 func buildPlaylistAIText(
 	playlist youtube.Playlist,

@@ -142,7 +142,7 @@ func TestProcessPlaylistWithStats(t *testing.T) {
 	}
 
 	resources, processStats := svc.ProcessResourcesWithStats(context.Background(), inputs, req)
-	if len(resources) != 1 || resources[0].Type != youtube.ResourceTypePlaylist {
+	if len(resources) != 1 || resources[0].Identity.Type != youtube.ResourceTypePlaylist {
 		t.Fatalf("expected 1 playlist resource")
 	}
 	pl := resources[0].Playlist
@@ -262,7 +262,7 @@ func TestProcessResourcesWithStats_Cancellation(t *testing.T) {
 		t.Fatalf("expected 2 resource slots, got %d", len(resources))
 	}
 	for i, res := range resources {
-		if res.ID != "" || res.Video != nil {
+		if res.Identity.ID != "" || res.Video != nil {
 			t.Errorf("expected empty resource at index %d, got %+v", i, res)
 		}
 	}

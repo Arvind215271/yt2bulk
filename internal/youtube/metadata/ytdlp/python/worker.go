@@ -114,12 +114,14 @@ func (w *PythonWorker) ReceiveResponse() ([]byte, error) {
 		binary.BigEndian,
 		&length,
 	); err != nil {
+		stderrData, _ := io.ReadAll(w.stderr)
 		w.logger.Warn(
 			"failed to read worker response length",
 			"error", err,
+			"stderr", string(stderrData),
 		)
 
-		return nil, fmt.Errorf("%w: read response length: %v", ErrWorkerDied, err)
+		return nil, fmt.Errorf("%w: read response length: %v, stderr: %s", ErrWorkerDied, err, string(stderrData))
 	}
 
 	respData := make([]byte, length)

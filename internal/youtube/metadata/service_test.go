@@ -115,3 +115,75 @@ func TestMetadataService_GetVideoWithStats_Failure(t *testing.T) {
 		t.Errorf("unexpected stats: %+v", st)
 	}
 }
+
+func TestMetadataService_GetVideoWithStats_ExplicitAPI(t *testing.T) {
+	ytdlpCalled := false
+	ytdlp := &mockProvider{
+		getVideoFunc: func(ctx context.Context, videoID string, st *stats.MetadataStats) (youtube.Video, error) {
+			ytdlpCalled = true
+			return youtube.Video{}, errors.New("should not be called")
+		},
+	}
+	api := &mockProvider{
+		getVideoFunc: func(ctx context.Context, videoID string, st *stats.MetadataStats) (youtube.Video, error) {
+			if st != nil {
+				st.APIRequests++
+			}
+			return youtube.Video{ID: videoID, Title: "Explicit API Video"}, nil
+		},
+	}
+
+	svc := metadata.NewService(api, ytdlp)
+	video, st, err := svc.GetVideoWithStats(context.Background(), "vid1", metadata.ProviderAPI)
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if ytdlpCalled {
+		t.Errorf("expected ytdlp not to be called when ProviderAPI is explicitly requested")
+	}
+	if video.Title != "Explicit API Video" {
+		t.Errorf("expected Explicit API Video title, got %s", video.Title)
+	}
+	if st.Attempts != 1 || st.Successes != 1 || st.APIRequests != 1 {
+		t.Errorf("unexpected stats: %+v", st)
+	}
+}
+
+func TestMetadataService_GetVideoWithStats_DefaultYTDLP(t *testing.T) {
+	ytdlpCalled := false
+	apiCalled := false
+	ytdlp := &mockProvider{
+		getVideoFunc: func(ctx context.Context, videoID string, st *stats.MetadataStats) (youtube.Video, error) {
+			ytdlpCalled = true
+			if st != nil {
+				st.YTDLPRequests++
+			}
+			return youtube.Video{ID: videoID, Title: "Default YTDLP Video"}, nil
+		},
+	}
+	api := &mockProvider{
+		getVideoFunc: func(ctx context.Context, videoID string, st *stats.MetadataStats) (youtube.Video, error) {
+			apiCalled = true
+			return youtube.Video{}, errors.New("should not be called")
+		},
+	}
+
+	svc := metadata.NewService(api, ytdlp)
+	// Pass empty or unknown provider type to verify default is ytdlp
+	video, st, err := svc.GetVideoWithStats(context.Background(), "vid1", "")
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if !ytdlpCalled {
+		t.Errorf("expected ytdlp to be called by default")
+	}
+	if apiCalled {
+		t.Errorf("expected api not to be called when ytdlp succeeds")
+	}
+	if video.Title != "Default YTDLP Video" {
+		t.Errorf("expected Default YTDLP Video title, got %s", video.Title)
+	}
+	if st.Attempts != 1 || st.Successes != 1 || st.YTDLPRequests != 1 {
+		t.Errorf("unexpected stats: %+v", st)
+	}
+}

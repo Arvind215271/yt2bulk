@@ -81,6 +81,7 @@ type ResourceStats struct {
 	VideoFailures   int
 	Metadata        MetadataStats
 	Subtitle        SubtitleStats
+	Playlist        PlaylistStats
 }
 
 func (s *ResourceStats) Add(other ResourceStats) {
@@ -88,6 +89,7 @@ func (s *ResourceStats) Add(other ResourceStats) {
 	s.VideoFailures += other.VideoFailures
 	s.Metadata.Add(other.Metadata)
 	s.Subtitle.Add(other.Subtitle)
+	s.Playlist.Add(other.Playlist)
 }
 
 type ProcessStats struct {
@@ -97,6 +99,7 @@ type ProcessStats struct {
 	VideosProcessed    int
 	Metadata           MetadataStats
 	Subtitle           SubtitleStats
+	Playlist           PlaylistStats
 }
 
 func (s *ProcessStats) Add(other ProcessStats) {
@@ -106,4 +109,5 @@ func (s *ProcessStats) Add(other ProcessStats) {
 	s.VideosProcessed += other.VideosProcessed
 	s.Metadata.Add(other.Metadata)
 	s.Subtitle.Add(other.Subtitle)
+	s.Playlist.Add(other.Playlist)
 }

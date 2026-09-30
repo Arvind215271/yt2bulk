@@ -176,3 +176,137 @@ func TestSubtitleService_DownloadSubtitleWithStats_DownloadFailure(t *testing.T)
 		t.Errorf("unexpected stats: %+v", st)
 	}
 }
+
+func TestSubtitleService_DownloadSubtitleWithStats_FormatNotSupported(t *testing.T) {
+	tmpDir := t.TempDir()
+	log := logger.New("test")
+	cacheMgr := cache.NewManager(cache.Config{CacheDir: tmpDir, TTLDays: 1, MaxFiles: 100}, log)
+
+	svc := subtitle.NewSubtitleService(cacheMgr, log, &mockFetcher{})
+
+	meta := subtitle.SubtitleMetadata{
+		Manual: []subtitle.SubtitleTrack{
+			{LanguageCode: "en", Formats: []string{"json3"}},
+		},
+	}
+
+	req := subtitle.DownloadRequest{
+		VideoID:  "vid5",
+		Language: "en",
+		Type:     "manual",
+		Format:   "vtt", // not supported for 'en' in meta
+	}
+
+	_, st, err := svc.DownloadSubtitleWithStats(context.Background(), req, meta)
+	if err == nil {
+		t.Fatalf("expected error for unsupported format, got nil")
+	}
+	if st.Attempts != 1 || st.Failures != 1 || st.ManualRequests != 1 {
+		t.Errorf("unexpected stats: %+v", st)
+	}
+}
+
+func TestSubtitleService_DownloadSubtitleWithStats_CacheWriteFailure(t *testing.T) {
+	tmpDir := t.TempDir()
+	log := logger.New("test")
+	cacheMgr := cache.NewManager(cache.Config{CacheDir: tmpDir, TTLDays: 1, MaxFiles: 100}, log)
+
+	// Simulate cache write failure
+	cacheMgr.SaveFunc = func(id, filename string, data []byte) error {
+		return errors.New("cache write failed")
+	}
+
+	fetcher := &mockFetcher{
+		getSubtitleFunc: func(ctx context.Context, videoID, language, subType, format string) ([]byte, error) {
+			return []byte("freshly fetched"), nil
+		},
+	}
+
+	meta := subtitle.SubtitleMetadata{
+		Automatic: []subtitle.SubtitleTrack{
+			{LanguageCode: "en", Formats: []string{"json3"}},
+		},
+	}
+
+	svc := subtitle.NewSubtitleService(cacheMgr, log, fetcher)
+
+	req := subtitle.DownloadRequest{
+		VideoID:  "vid7",
+		Language: "en",
+		Type:     "automatic",
+		Format:   "json3",
+	}
+
+	res, st, err := svc.DownloadSubtitleWithStats(context.Background(), req, meta)
+	if err != nil {
+		t.Fatalf("expected success even with cache write failure, got error: %v", err)
+	}
+
+	if string(res.Content) != "freshly fetched" {
+		t.Errorf("expected 'freshly fetched', got %s", string(res.Content))
+	}
+
+	// Stats should reflect success
+	if st.Successes != 1 || st.CacheMisses != 1 || st.UpstreamFetches != 1 {
+		t.Errorf("unexpected stats: %+v", st)
+	}
+}
+
+func TestSubtitleService_DownloadSubtitleWithStats_EmptyMetadata(t *testing.T) {
+	tmpDir := t.TempDir()
+	log := logger.New("test")
+	cacheMgr := cache.NewManager(cache.Config{CacheDir: tmpDir, TTLDays: 1, MaxFiles: 100}, log)
+
+	svc := subtitle.NewSubtitleService(cacheMgr, log, &mockFetcher{})
+
+	req := subtitle.DownloadRequest{
+		VideoID:  "vid6",
+		Language: "en",
+		Type:     "manual",
+		Format:   "json3",
+	}
+
+	// Passing an empty/nil-like metadata (zero value)
+	_, _, err := svc.DownloadSubtitleWithStats(context.Background(), req, subtitle.SubtitleMetadata{})
+	if err == nil {
+		t.Errorf("expected error when no tracks available in metadata, got nil")
+	}
+}
+
+func TestSubtitleService_DownloadSubtitleWithStats_ContextCancellation(t *testing.T) {
+	tmpDir := t.TempDir()
+	log := logger.New("test")
+	cacheMgr := cache.NewManager(cache.Config{CacheDir: tmpDir, TTLDays: 1, MaxFiles: 100}, log)
+
+	fetcher := &mockFetcher{
+		getSubtitleFunc: func(ctx context.Context, videoID, language, subType, format string) ([]byte, error) {
+			if err := ctx.Err(); err != nil {
+				return nil, err
+			}
+			return []byte("data"), nil
+		},
+	}
+
+	meta := subtitle.SubtitleMetadata{
+		Automatic: []subtitle.SubtitleTrack{
+			{LanguageCode: "en", Formats: []string{"json3"}},
+		},
+	}
+
+	svc := subtitle.NewSubtitleService(cacheMgr, log, fetcher)
+
+	req := subtitle.DownloadRequest{
+		VideoID:  "vid8",
+		Language: "en",
+		Type:     "automatic",
+		Format:   "json3",
+	}
+
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel() // Cancel immediately
+
+	_, _, err := svc.DownloadSubtitleWithStats(ctx, req, meta)
+	if err == nil {
+		t.Fatalf("expected context cancellation error, got nil")
+	}
+}

@@ -34,18 +34,21 @@ func (s *Service) GetPlaylistMetadataWithStats(
 	var err error
 
 	useAPI := (providerType == ProviderAPI)
-	if useAPI && s.apiProvider != nil {
-		playlist, err = s.apiProvider.GetPlaylistMetadata(ctx, playlistID, &st)
-	} else if s.ytdlpProvider != nil {
-		playlist, err = s.ytdlpProvider.GetPlaylistMetadata(ctx, playlistID, &st)
-		if err != nil && s.apiProvider != nil {
-			st.Fallbacks++
-			playlist, err = s.apiProvider.GetPlaylistMetadata(ctx, playlistID, &st)
-		}
-	} else if s.apiProvider != nil {
+	if useAPI && s.hasAPIProvider() {
 		playlist, err = s.apiProvider.GetPlaylistMetadata(ctx, playlistID, &st)
 	} else {
-		err = youtube.Err.Playlist.FetchFailed()
+		// Default to ytdlp provider, with youtube_api as a fallback if ytdlp fails
+		if s.ytdlpProvider != nil {
+			playlist, err = s.ytdlpProvider.GetPlaylistMetadata(ctx, playlistID, &st)
+			if err != nil && s.hasAPIProvider() {
+				st.Fallbacks++
+				playlist, err = s.apiProvider.GetPlaylistMetadata(ctx, playlistID, &st)
+			}
+		} else if s.hasAPIProvider() {
+			playlist, err = s.apiProvider.GetPlaylistMetadata(ctx, playlistID, &st)
+		} else {
+			err = youtube.Err.Playlist.FetchFailed()
+		}
 	}
 
 	if err != nil {
@@ -78,18 +81,21 @@ func (s *Service) GetPlaylistItemsWithStats(
 	var err error
 
 	useAPI := (providerType == ProviderAPI)
-	if useAPI && s.apiProvider != nil {
-		items, err = s.apiProvider.GetPlaylistItems(ctx, playlistID, &st)
-	} else if s.ytdlpProvider != nil {
-		items, err = s.ytdlpProvider.GetPlaylistItems(ctx, playlistID, &st)
-		if err != nil && s.apiProvider != nil {
-			st.Fallbacks++
-			items, err = s.apiProvider.GetPlaylistItems(ctx, playlistID, &st)
-		}
-	} else if s.apiProvider != nil {
+	if useAPI && s.hasAPIProvider() {
 		items, err = s.apiProvider.GetPlaylistItems(ctx, playlistID, &st)
 	} else {
-		err = youtube.Err.Playlist.FetchFailed()
+		// Default to ytdlp provider, with youtube_api as a fallback if ytdlp fails
+		if s.ytdlpProvider != nil {
+			items, err = s.ytdlpProvider.GetPlaylistItems(ctx, playlistID, &st)
+			if err != nil && s.hasAPIProvider() {
+				st.Fallbacks++
+				items, err = s.apiProvider.GetPlaylistItems(ctx, playlistID, &st)
+			}
+		} else if s.hasAPIProvider() {
+			items, err = s.apiProvider.GetPlaylistItems(ctx, playlistID, &st)
+		} else {
+			err = youtube.Err.Playlist.FetchFailed()
+		}
 	}
 
 	if err != nil {
@@ -122,18 +128,21 @@ func (s *Service) GetVideoWithStats(
 	var err error
 
 	useAPI := (providerType == ProviderAPI)
-	if useAPI && s.apiProvider != nil {
-		video, err = s.apiProvider.GetVideo(ctx, videoID, &st)
-	} else if s.ytdlpProvider != nil {
-		video, err = s.ytdlpProvider.GetVideo(ctx, videoID, &st)
-		if err != nil && s.apiProvider != nil {
-			st.Fallbacks++
-			video, err = s.apiProvider.GetVideo(ctx, videoID, &st)
-		}
-	} else if s.apiProvider != nil {
+	if useAPI && s.hasAPIProvider() {
 		video, err = s.apiProvider.GetVideo(ctx, videoID, &st)
 	} else {
-		err = youtube.Err.Video.FetchFailed()
+		// Default to ytdlp provider, with youtube_api as a fallback if ytdlp fails
+		if s.ytdlpProvider != nil {
+			video, err = s.ytdlpProvider.GetVideo(ctx, videoID, &st)
+			if err != nil && s.hasAPIProvider() {
+				st.Fallbacks++
+				video, err = s.apiProvider.GetVideo(ctx, videoID, &st)
+			}
+		} else if s.hasAPIProvider() {
+			video, err = s.apiProvider.GetVideo(ctx, videoID, &st)
+		} else {
+			err = youtube.Err.Video.FetchFailed()
+		}
 	}
 
 	if err != nil {
@@ -143,6 +152,10 @@ func (s *Service) GetVideoWithStats(
 
 	st.Successes++
 	return video, st, nil
+}
+
+func (s *Service) hasAPIProvider() bool {
+	return s.apiProvider != nil
 }
 
 func (s *Service) GetVideo(

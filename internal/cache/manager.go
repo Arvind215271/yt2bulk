@@ -18,6 +18,8 @@ type Config struct {
 type Manager struct {
 	config Config
 	logger *logger.Logger
+	// Added for testing purposes to simulate write failures
+	SaveFunc func(id, filename string, data []byte) error
 }
 
 func NewManager(cfg Config, logger *logger.Logger) *Manager {
@@ -41,6 +43,9 @@ func (m *Manager) Get(id, filename string) ([]byte, error) {
 }
 
 func (m *Manager) Save(id, filename string, data []byte) error {
+	if m.SaveFunc != nil {
+		return m.SaveFunc(id, filename, data)
+	}
 	dir := filepath.Dir(m.GetPath(id, filename))
 	if err := os.MkdirAll(dir, 0755); err != nil {
 		return err
@@ -49,7 +54,7 @@ func (m *Manager) Save(id, filename string, data []byte) error {
 }
 
 func (m *Manager) VideoKey() string {
-	return "metadata." +  ".json"
+	return "metadata." + ".json"
 }
 
 func (m *Manager) PlaylistKey() string {
@@ -63,9 +68,6 @@ func (m *Manager) SubtitleKey(subType, language, format string) string {
 func (m *Manager) SubtitlePath(subType string) string {
 	return "subtitles." + subType
 }
-
-
-
 
 // Cleanup removes expired and excess cache entries.
 //
@@ -97,59 +99,27 @@ func (m *Manager) Cleanup() error {
 
 	for _, entry := range entries {
 
-		path := filepath.Join(
-			m.config.CacheDir,
-			entry.Name(),
-		)
-
+		path := filepath.Join(m.config.CacheDir, entry.Name())
 		info, err := entry.Info()
 		if err != nil {
 			continue
 		}
 
-		// TTL-based eviction.
 		if now.Sub(info.ModTime()) > ttl {
-			if err := os.RemoveAll(path); err != nil {
-				return err
-			}
-
+			os.RemoveAll(path)
 			continue
 		}
 
-		entriesToKeep = append(
-			entriesToKeep,
-			cacheEntry{
-				path:    path,
-				modTime: info.ModTime(),
-			},
-		)
+		entriesToKeep = append(entriesToKeep, cacheEntry{path: path, modTime: info.ModTime()})
 	}
 
-	// Capacity-based eviction.
-	if len(entriesToKeep) <= m.config.MaxFiles {
-		return nil
-	}
+	if len(entriesToKeep) > m.config.MaxFiles {
+		sort.Slice(entriesToKeep, func(i, j int) bool {
+			return entriesToKeep[i].modTime.After(entriesToKeep[j].modTime)
+		})
 
-	sort.Slice(
-		entriesToKeep,
-		func(i, j int) bool {
-			return entriesToKeep[i].modTime.Before(
-				entriesToKeep[j].modTime,
-			)
-		},
-	)
-
-	// Keep 90% of the configured capacity after cleanup.
-	targetSize := m.config.MaxFiles * 9 / 10
-
-	numToDelete := len(entriesToKeep) - targetSize
-
-	for i := 0; i < numToDelete; i++ {
-
-		if err := os.RemoveAll(
-			entriesToKeep[i].path,
-		); err != nil {
-			return err
+		for i := m.config.MaxFiles; i < len(entriesToKeep); i++ {
+			os.RemoveAll(entriesToKeep[i].path)
 		}
 	}
 

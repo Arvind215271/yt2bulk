@@ -3,6 +3,7 @@
 package youtube
 
 import (
+	"fmt"
 	"time"
 
 	"github.com/Arvind215271/askito/internal/youtube/description"
@@ -18,12 +19,58 @@ const (
 	ResourceTypePlaylist ResourceType = "playlist"
 )
 
+// ResourceIdentity uniquely identifies a resource.
+type ResourceIdentity struct {
+	Type ResourceType `json:"type"`
+	ID   string       `json:"id"`
+}
+
+// NewVideoIdentity creates a new identity for a video.
+func NewVideoIdentity(id string) ResourceIdentity {
+	return ResourceIdentity{
+		Type: ResourceTypeVideo,
+		ID:   id,
+	}
+}
+
+// NewPlaylistIdentity creates a new identity for a playlist.
+func NewPlaylistIdentity(id string) ResourceIdentity {
+	return ResourceIdentity{
+		Type: ResourceTypePlaylist,
+		ID:   id,
+	}
+}
+
+// Validate ensures the identity is valid.
+func (r *ResourceIdentity) Validate() error {
+	if r.ID == "" {
+		return fmt.Errorf("resource identity ID cannot be empty")
+	}
+	switch r.Type {
+	case ResourceTypeVideo, ResourceTypePlaylist:
+		return nil
+	default:
+		return fmt.Errorf("invalid resource type: %s", r.Type)
+	}
+}
+
 // Resource represents a mixed-resource API wrapper container.
 type Resource struct {
-	ID       string       `json:"id"`
-	Type     ResourceType `json:"type"`
-	Video    *Video       `json:"video,omitempty"`
-	Playlist *Playlist    `json:"playlist,omitempty"`
+	Identity ResourceIdentity `json:"identity"`
+	Video    *Video           `json:"video,omitempty"`
+	Playlist *Playlist        `json:"playlist,omitempty"`
+}
+
+// ID returns the resource ID.
+// Deprecated: Use Identity.ID.
+func (r *Resource) ID() string {
+	return r.Identity.ID
+}
+
+// Type returns the resource type.
+// Deprecated: Use Identity.Type.
+func (r *Resource) Type() ResourceType {
+	return r.Identity.Type
 }
 
 // Error represents an error encountered during video or playlist processing.
