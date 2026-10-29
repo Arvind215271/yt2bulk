@@ -1,0 +1,7324 @@
+{
+  "wireMagic": "pb3",
+  "pens": [ {
+  
+  } ],
+  "wsWinStyles": [ {
+  
+  }, {
+    "mhModeHint": 2,
+    "juJustifCode": 0,
+    "sdScrollDir": 3
+  } ],
+  "wpWinPositions": [ {
+  
+  }, {
+    "apPoint": 6,
+    "ahHorPos": 20,
+    "avVerPos": 100,
+    "rcRows": 2,
+    "ccCols": 40
+  } ],
+  "events": [ {
+    "tStartMs": 0,
+    "id": 1,
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 960,
+    "dDurationMs": 5600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "okay so i have to do this this formal\nintroduction i don't know why i'm doing",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 4960,
+    "dDurationMs": 4960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "this but i kind of feel like i need to\ndo it i don't know why",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 8880,
+    "dDurationMs": 7440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ah\nokay so welcome to another lecture for",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 13040,
+    "dDurationMs": 5760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "introduction to compute rabbits\nso",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 17119,
+    "dDurationMs": 5920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "if you will remember\nlast time we talked about the rendering",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 20960,
+    "dDurationMs": 5680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "equation and today we're going to\ncontinue",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 24320,
+    "dDurationMs": 7199,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "that topic today we're going to talk\nabout rendering algorithms",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 29359,
+    "dDurationMs": 5441,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "now this is not going to be\njust you know take the rendering",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 32719,
+    "dDurationMs": 5680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "equation and come up with an algorithm\nto solve that equation it's not going to",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 36399,
+    "dDurationMs": 6881,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "be like that actually you will find that\nthe discussion of rendering algorithms",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 40640,
+    "dDurationMs": 6160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "is going to be very\nunrelated almost completely unrelated to",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 45520,
+    "dDurationMs": 2879,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "the rendering equation that we talked\nabout",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 47600,
+    "dDurationMs": 6080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "uh\nwe're going to tie them later on much",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 50559,
+    "dDurationMs": 6160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "later on um but the rendering algorithms\nwhen we talk about rendering algorithms",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 54960,
+    "dDurationMs": 5919,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "we're talking about something\nmuch simpler than what the rendering",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 59039,
+    "dDurationMs": 6881,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "equation uh talks about the random\nequation talked about shading right",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 63120,
+    "dDurationMs": 5440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "light comes to a surface and bounces off\nrendering algorithms are going to be",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 67360,
+    "dDurationMs": 7439,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "dealing with\nmore fundamental things um so",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 72960,
+    "dDurationMs": 4400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "what do i mean by that well here's what\ni mean",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 75920,
+    "dDurationMs": 5839,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "what we want to do with a random\nalgorithm is that we want to generate a",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 79680,
+    "dDurationMs": 7119,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "raster image right let's say we're going\nto display it on",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 83759,
+    "dDurationMs": 7281,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "on a monitor like this right and the\nimage we're going to generate will be",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 88799,
+    "dDurationMs": 6801,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "something like some background some\nobject some hopefully some 3d object",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 94000,
+    "dDurationMs": 7840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "we're going to generate this this image\nthis raster image of whatever you want",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 98240,
+    "dDurationMs": 9040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "right but um the part that the rendering\nalgorithms are mostly concerned about",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 106000,
+    "dDurationMs": 4159,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "at least\nthey're concerned about",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 109040,
+    "dDurationMs": 5680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "first\nis figuring out",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 112399,
+    "dDurationMs": 6000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "what parts of these object of this\nobject",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 115920,
+    "dDurationMs": 6000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "corresponds to which pixel on this\nraster image",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 120079,
+    "dDurationMs": 8561,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "that's the part that that needs to be\nsolved first right so figuring out",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 125280,
+    "dDurationMs": 7360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "where my object is on this raster image\nand which triangle of this",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 130800,
+    "dDurationMs": 6960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "this this model corresponds to which\npixel right that's the that's the main",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 135680,
+    "dDurationMs": 6320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "problem that needs to be solved by the\nrender algorithm",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 139520,
+    "dDurationMs": 5920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "and then once we have that and if you\nhave the the information about the",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 143440,
+    "dDurationMs": 7200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "surface we know how to do shading right\nonce we once we know",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 147760,
+    "dDurationMs": 7199,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "what triangle corresponds to which pixel\nonce we know that we already we already",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 153360,
+    "dDurationMs": 5920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "implemented shading we know how to do\nthis we can do the rest right",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 157360,
+    "dDurationMs": 6879,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "so the rendering algorithms will be\nconcerned about the the phase right",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 161440,
+    "dDurationMs": 6560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "before that at first\nall right so um",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 166400,
+    "dDurationMs": 7680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "talking about the\npopular rendering algorithms out there",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 170720,
+    "dDurationMs": 7200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "today uh we can classify them into two\nmain groups we can",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 175920,
+    "dDurationMs": 7679,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "think about gasterization\nand ray tracing right and in the context",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 181760,
+    "dDurationMs": 7040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "of rasterization\nuh i'm going to talk about a number of",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 186400,
+    "dDurationMs": 6720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "algorithms there there will be the\npainter's algorithm the z-valve for",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 190560,
+    "dDurationMs": 5759,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "rasterization and a buffer and the reyes\nalgorithm",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 194480,
+    "dDurationMs": 6160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "that i'm going to talk about and the\nother group is formed by ray tracing",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 199040,
+    "dDurationMs": 6160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "well you can think of\ndifferent sort of rendering algorithms",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 203120,
+    "dDurationMs": 6560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "in the context of ray tracing as well\nbut they're a little more closely tied",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 207120,
+    "dDurationMs": 7119,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "together i've listed here ray casting\npath racing you can list a bit more but",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 212720,
+    "dDurationMs": 7040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "most of the ray tracing related\nalgorithms are more about solving the",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 217440,
+    "dDurationMs": 6560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "rendering equation itself\nthan just solving the basic problem the",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 222000,
+    "dDurationMs": 6640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "basic problem is solved by this ray\ncasting component the rest is more",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 226319,
+    "dDurationMs": 6480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "concerned about the rendering equation\nand how to solve the realistic shading",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 230879,
+    "dDurationMs": 6161,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "and realistic elimination problems right\nthe whole bunch of algorithms that are",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 234640,
+    "dDurationMs": 6319,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "based on ray tracing so i'm just going\nto talk about ray tracing as as one",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 238879,
+    "dDurationMs": 5681,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "thing and i'm gonna go over these these\nother rendering algorithms in the",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 242159,
+    "dDurationMs": 5440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "context of rasterization\nall right",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 245599,
+    "dDurationMs": 5920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "and i find this this\nthis sort of discussion very very",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 249040,
+    "dDurationMs": 5360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "helpful actually i i i think it's\nimportant to understand rasterization",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 253519,
+    "dDurationMs": 4321,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "well\nso that we can understand ray tracing",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 256239,
+    "dDurationMs": 3921,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "and we need to understand ray tracing\nwell",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 258639,
+    "dDurationMs": 5361,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "and we kind of need to understand\nrasterization well as well so this whole",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 262079,
+    "dDurationMs": 6400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "thing is actually that this whole topic\ni think is a very very fundamentally",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 265520,
+    "dDurationMs": 8320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "important topic but this this um lecture\nis going to be relatively light so",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 270880,
+    "dDurationMs": 7599,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "um not much math it's more about general\nconcepts so just sit back and relax and",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 277120,
+    "dDurationMs": 5840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "try to\ntry to pay attention",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 280320,
+    "dDurationMs": 6960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "okay so let's start talking about\nabout rasterization first right so what",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 285360,
+    "dDurationMs": 5760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "is rasterization we've done\nrasterization actually we've been",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 289040,
+    "dDurationMs": 6560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "implementing rasterization although the\nrasterization was done for us by the gpu",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 294080,
+    "dDurationMs": 5920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "right so\nif the broad strokes what rasterization",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 298000,
+    "dDurationMs": 8160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "does is that it takes\nsome vector definition of our scene",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 303680,
+    "dDurationMs": 8000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "in the canonical view volume and it\nconverts it to a raster image so in this",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 309520,
+    "dDurationMs": 6560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "simple example i'm showing a one\ntriangle in the canonical view volume we",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 314639,
+    "dDurationMs": 7201,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "know how to get there right we've done\nall these transformations we take",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 319199,
+    "dDurationMs": 6321,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "triangles in object space transform them\nin all the way the view space and then",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 323280,
+    "dDurationMs": 5520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "the canonical v volume after that\nrasterization takes over",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 327360,
+    "dDurationMs": 4480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "and then it\nrasterizes",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 330320,
+    "dDurationMs": 4480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "that\nscene definition or triangles or",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 333759,
+    "dDurationMs": 5761,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "primitives\ninto a raster image very much like this",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 337680,
+    "dDurationMs": 5600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "now\nthis is looking okay it's a little low",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 341199,
+    "dDurationMs": 7440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "resolution image right it doesn't look\nall that great",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 344720,
+    "dDurationMs": 7600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "it kind of barely looks like a triangle\nso",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 350479,
+    "dDurationMs": 4720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "if you don't have that many pixels of\ncourse this is not going to look great",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 353680,
+    "dDurationMs": 6480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "you need a lot more pixels if you want\nto have like a nicer looking triangle",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 357440,
+    "dDurationMs": 6960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "edges here but we could still even with\nthis many pixels we could do a better",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 362560,
+    "dDurationMs": 7359,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "job right\nthat we could do what we call um",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 367360,
+    "dDurationMs": 7440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "anti-aliasing uh in which case we\nwouldn't have just um red and white",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 372639,
+    "dDurationMs": 7280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "pixels here we would have sort of\nin-between color values as well",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 377360,
+    "dDurationMs": 6559,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "and this looks a bit more like a\ntriangle with a softer edge the softness",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 381919,
+    "dDurationMs": 4400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "is of course is a function of how big\nour",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 385039,
+    "dDurationMs": 2961,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "pixels are\nright",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 387120,
+    "dDurationMs": 4639,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "so\nwe're going to talk about concept of",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 389360,
+    "dDurationMs": 5360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "anti-aliasing but basically you can\nthink of this",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 393120,
+    "dDurationMs": 7359,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "as i'm\ncoloring these",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 396639,
+    "dDurationMs": 7921,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "these pixels based on what percentage of\neach pixel is",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 402639,
+    "dDurationMs": 6321,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "covered by the triangle\nso if i were to draw the triangle",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 407360,
+    "dDurationMs": 5200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "over here\nyou will see that triangle perfectly",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 410800,
+    "dDurationMs": 5600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "covers completely covers some pixels\nhere",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 413440,
+    "dDurationMs": 6159,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "and it partially covers the other pixels\nand if you can",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 417599,
+    "dDurationMs": 6241,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "adjust the color of these pixels based\non how much of that pixel is covered by",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 421759,
+    "dDurationMs": 5840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "the triangle you would get pretty good\nanti-aliasing",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 425520,
+    "dDurationMs": 6160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "um and so that that's the\nconcept of anti-aliasing it actually",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 430000,
+    "dDurationMs": 4880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "comes from signal processing that this\nwhole term entirely saying but you can",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 433680,
+    "dDurationMs": 5919,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "think of this\nas doing a better approximation of what",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 437360,
+    "dDurationMs": 5440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "percentage of a pixel is covered by our\nobjects it's a it's a it's a good way of",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 441599,
+    "dDurationMs": 4401,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "thinking about\nanti-aliasing in the context of computer",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 444639,
+    "dDurationMs": 4641,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "graphics\nall right so",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 447599,
+    "dDurationMs": 6160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "in the end you know we get a nice\nlooking anti-aliased image like this we",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 451440,
+    "dDurationMs": 4879,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "can do that with with rasterization\nnow",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 454560,
+    "dDurationMs": 5280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "the biggest one of the biggest problems\nthat rasterization based renderers will",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 458560,
+    "dDurationMs": 5919,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "be dealing with\nis what we call disability that that is",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 462800,
+    "dDurationMs": 5519,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "if i have\nmore than one triangles here",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 466560,
+    "dDurationMs": 4400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "okay if i just don't have just one\ntriangle but if i have maybe another",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 469919,
+    "dDurationMs": 4881,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "triangle\nif that triangle",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 473199,
+    "dDurationMs": 5440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "now i need to figure out is this\ntriangle in front of the other one or",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 476479,
+    "dDurationMs": 5440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "behind the other one right figuring that\nout",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 479440,
+    "dDurationMs": 6080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "is going to be one of the important\ndifficulties that rationalization based",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 483759,
+    "dDurationMs": 5921,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "renders will will be the other but like\nit's in this case the blue triangles in",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 487360,
+    "dDurationMs": 6320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "front or maybe the red triangles in the\nfront like which one is in front and",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 491199,
+    "dDurationMs": 5440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "what should i do based on which one is\nin front of it it would which triangle",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 495840,
+    "dDurationMs": 4160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "right\nso",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 498720,
+    "dDurationMs": 6479,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "this is the general concept of\nrasterization now let's um talk about",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 502400,
+    "dDurationMs": 6239,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "some specific algorithms using the this\nconcept of rasterization",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 507280,
+    "dDurationMs": 4160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "the first one that i'm going to talk\nabout is what is called the painter's",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 510319,
+    "dDurationMs": 4720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "algorithm\nso",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 513360,
+    "dDurationMs": 4799,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "what's what could\na painter's algorithm be what do you",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 516880,
+    "dDurationMs": 4320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "imagine when i tell you painters\nalgorithm",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 519279,
+    "dDurationMs": 4640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "let's uh let's go through that let's say\nthat you know i have this this canvas",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 523039,
+    "dDurationMs": 3441,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "and i\nwant to paint right",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 525600,
+    "dDurationMs": 5919,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "so\num i'm putting some paint over it",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 529680,
+    "dDurationMs": 6400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "uh right i started with something like\nthis and",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 532839,
+    "dDurationMs": 8201,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "then adding this piece on top and then\ni'm adding some more",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 538000,
+    "dDurationMs": 7040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "and maybe i'm adding some landscapes and\nthen another landscape",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 543120,
+    "dDurationMs": 6320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "do you see what's happening here\ndo you see the pattern there's actually",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 546640,
+    "dDurationMs": 6560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "a pattern here like what i did is i\nstarted from the back",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 551519,
+    "dDurationMs": 5681,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "from all the way back\nand i started moving uh",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 555760,
+    "dDurationMs": 5680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "painting things that are closer and\ncloser and closer to the view to the",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 559519,
+    "dDurationMs": 6481,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "camera\ni i don't know if it makes sense to",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 563760,
+    "dDurationMs": 8000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "to call that camera but whatever we're\npainting and we're just painting",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 568320,
+    "dDurationMs": 7040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "closer and closer parts um over the the\nparts that are at the back right so",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 573279,
+    "dDurationMs": 6641,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "that's the ideas from we're painting\nfrom back to front",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 577200,
+    "dDurationMs": 7360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "and another piece that's closer see\nanother piece that's closer another",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 581920,
+    "dDurationMs": 6240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "portion that is closer here and another\nportion that is closer",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 586080,
+    "dDurationMs": 5600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "and one more that's closer and one more\nthat's closer",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 589440,
+    "dDurationMs": 6320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "so what comes next\ncan you guess what comes next",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 593600,
+    "dDurationMs": 8239,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "well at least one of you did very good\nyes of course bob ross",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 599839,
+    "dDurationMs": 5440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "who else uh if you don't know who bob\nross is check it out i'm not gonna tell",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 603519,
+    "dDurationMs": 5361,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "you but don't do it now we're talking\nabout rendering algorithms okay don't",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 606720,
+    "dDurationMs": 4720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "get distracted but but do check it out\nlater all right",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 610480,
+    "dDurationMs": 7039,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "okay\nmoving on so um",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 614560,
+    "dDurationMs": 6719,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "we have our scene defined as with some\n3d primitives and we're looking through",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 619279,
+    "dDurationMs": 5281,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "this monitor and we're\nwe want to",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 622560,
+    "dDurationMs": 5360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "form an image we're going to generate an\nimage",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 625440,
+    "dDurationMs": 6000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "on this monitor screen right a raster\nimage",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 629360,
+    "dDurationMs": 6240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "and we're going to do that using\npainter's algorithm so the way the",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 633200,
+    "dDurationMs": 6800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "painter's algorithm is going to work is\nas you might have guessed is that it's",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 638240,
+    "dDurationMs": 6159,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "going to start by\nsorting our triangles",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 642320,
+    "dDurationMs": 5840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "from back to front because we're going\nto draw them in that order",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 646560,
+    "dDurationMs": 5279,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "right so\nafter i've",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 649680,
+    "dDurationMs": 7360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "completed the sorting then i can just\ndraw the triangle at the very back",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 654720,
+    "dDurationMs": 6559,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "and on top of that i can draw the next\ntriangle and the next triangle and so",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 658880,
+    "dDurationMs": 5760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "forth and this whole problem of\nvisibility that which triangles in front",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 663839,
+    "dDurationMs": 6081,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "of\nwhich triangle is sort of solved by the",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 667440,
+    "dDurationMs": 5519,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "sorting operation that i i've done in\nthe very beginning",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 671200,
+    "dDurationMs": 6720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "and it's all good this works out just\nfine",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 675360,
+    "dDurationMs": 7360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "except that it's not\nas easy as you think",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 680480,
+    "dDurationMs": 6960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "to sort the triangles well of course\nthere's some computational cost to it",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 685680,
+    "dDurationMs": 5520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "yeah there are some computational cost\nto sorting",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 689279,
+    "dDurationMs": 5921,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "but beyond that\nit's not",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 692800,
+    "dDurationMs": 7120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "it's really well defined sometimes\nbecause i could have geometry like this",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 698000,
+    "dDurationMs": 5200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "my triangles could be\nsort of overlapping",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 701760,
+    "dDurationMs": 5519,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "and even if they're not going through\neach other they could still be",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 704880,
+    "dDurationMs": 8320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "overlapping in in\nin terms of how far they are from the",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 709279,
+    "dDurationMs": 8560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "camera so it's not always easy to tell\nwhich triangle is in front of which",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 715440,
+    "dDurationMs": 6480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "other triangle right and in that case\nthis painter penis algorithm is going to",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 719680,
+    "dDurationMs": 6080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "struggle right so if it picks one\ntriangle i'm going to get this image if",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 723920,
+    "dDurationMs": 6479,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "it orders the other way then i'm going\nto get this image but i am not going to",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 728959,
+    "dDurationMs": 6721,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "get this\nright it's not capable of producing",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 733600,
+    "dDurationMs": 5840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "what i'm supposed to see here\nuh it's just going to pick one triangle",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 737680,
+    "dDurationMs": 5279,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "or the other because i'm i'm drawing\nthem in order with painter's algorithm",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 741040,
+    "dDurationMs": 4239,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "so it's it's not giving me a solution to\nthat problem",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 744399,
+    "dDurationMs": 5601,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "all right\nso i mean you can think that",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 747839,
+    "dDurationMs": 6240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "you should we really shouldn't have\ntriangles that are overlapping with each",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 751839,
+    "dDurationMs": 6641,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "other right maybe maybe\nmaybe that's a sort of weird edge case",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 756240,
+    "dDurationMs": 7120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "it really shouldn't happen\nit doesn't happen or does it can you",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 762000,
+    "dDurationMs": 4720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "think of\ncan you think of a model where",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 765760,
+    "dDurationMs": 5639,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "it has\ntriangles that are overlapping with each",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 768399,
+    "dDurationMs": 3000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "other",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 772560,
+    "dDurationMs": 8399,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "yes one of you did that's right utah\nteapot actually has triangles",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 778160,
+    "dDurationMs": 7119,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "that do overlap with each other right so\nif i were to",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 782480,
+    "dDurationMs": 7520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "render utah t-pod using painter's\nalgorithm",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 787839,
+    "dDurationMs": 6000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "you know i'm probably not going to get\nthe correct triangles for each pixel",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 792160,
+    "dDurationMs": 5520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "here and so that's going to be a little\nbit of a problem",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 795920,
+    "dDurationMs": 6479,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "uh so that's the that's the thing with\nthe painter's algorithm just to",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 799120,
+    "dDurationMs": 7200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "reiterate it will need sorting\nand it will not be able to handle",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 804560,
+    "dDurationMs": 7200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "intersecting geometry\nthat's that's a severe limitation",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 809600,
+    "dDurationMs": 6160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "for the painter's algorithm\nright so",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 813600,
+    "dDurationMs": 7120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "isn't much we can do about that except\nthat we can replace it with a slightly",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 818160,
+    "dDurationMs": 5919,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "or maybe significantly better\nuh rasterization based rendered",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 822079,
+    "dDurationMs": 4961,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "algorithm that is the z buffer\nrasterization",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 825519,
+    "dDurationMs": 4241,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "now this\nis",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 828399,
+    "dDurationMs": 5440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "probably\nthe",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 830720,
+    "dDurationMs": 6799,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "most popular rendering algorithm on\nearth",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 835360,
+    "dDurationMs": 7440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "the most frequently used rendering\nalgorithm on earth",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 840000,
+    "dDurationMs": 6880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "way more images are generated using this\nalgorithm",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 843920,
+    "dDurationMs": 7599,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "way more images by orders of magnitude\nusing this algorithm than anything else",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 848959,
+    "dDurationMs": 7201,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "on earth because\nall of our gpus",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 853360,
+    "dDurationMs": 7200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "use this algorithm right all of our gpus\nare designed to to run rasterization and",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 859279,
+    "dDurationMs": 4321,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "where\nyou know you're looking at your computer",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 862000,
+    "dDurationMs": 5360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "monitors everything you see on the\nscreen is drawn using",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 865440,
+    "dDurationMs": 5920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "z buffer rasterization right even if\neven your 2d windows and everything",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 869360,
+    "dDurationMs": 5919,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "they're drawn using\nz buffer rasterization so yeah it's kind",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 873839,
+    "dDurationMs": 5521,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "of hard to compete with the number of\nimages that produce",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 876959,
+    "dDurationMs": 7120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "every second on earth using the z buffer\nrasterization",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 880720,
+    "dDurationMs": 9280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "so this is what we use on the gpus not\njust you know these down you know dv",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 886079,
+    "dDurationMs": 9041,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "gpus on your desktops or um on your\nlaptops um also my mobile iphones",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 893279,
+    "dDurationMs": 5920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "everything that you see\nthat that that has some graphical",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 897440,
+    "dDurationMs": 6399,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "interface to it\nit will be handling the rendering",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 901120,
+    "dDurationMs": 6640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "operations using z buffer rasterization\nright so this is an important algorithm",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 905519,
+    "dDurationMs": 6560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "and this is actually the algorithm that\nyou have used for implementing our",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 910320,
+    "dDurationMs": 5759,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "previous projects we've actually used\nthe buffer rasterization because",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 914079,
+    "dDurationMs": 6560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "we use the gpu rendering pipeline\nremember we had the",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 918000,
+    "dDurationMs": 8079,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "the vertex shader that passed\nuh its data to the rasterizer",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 923519,
+    "dDurationMs": 5041,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "yeah that rasterizer does z buffer\nrasterization",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 927360,
+    "dDurationMs": 4880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "all right\nand then using zebra for esterization we",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 930320,
+    "dDurationMs": 4639,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "get our image and that's what we've been\nwe've been doing so",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 934079,
+    "dDurationMs": 4161,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "uh\nlet's let's find out about z buffer",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 936720,
+    "dDurationMs": 5919,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "rasterization right so this is the\nconcept of rasterization um",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 940880,
+    "dDurationMs": 7920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "what we're doing with z buffer\nrasterization is that we are adding",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 946399,
+    "dDurationMs": 9120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "a what we call a depth buffer that is\nfor each pixel here each for each one of",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 951519,
+    "dDurationMs": 8721,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "my pixels i'm gonna have the rgb or rgb\na color value a being the alpha value",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 958959,
+    "dDurationMs": 6081,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "you may or may not have it but it\ndoesn't matter it's there",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 961759,
+    "dDurationMs": 10401,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "i have an rgb a color value also\ni'm going to store the depth value the",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 968560,
+    "dDurationMs": 5839,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "depth value for each pixel will tell me\nhow far",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 973440,
+    "dDurationMs": 3920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "this\ntriangle that corresponds to this pixel",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 976480,
+    "dDurationMs": 5279,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "is\nfrom my view from the camera how far it",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 979759,
+    "dDurationMs": 6401,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "is from the camera that's where what\nit's going to store and it's going to",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 983600,
+    "dDurationMs": 6720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "store that for a particular point of\ncourse it can't store it will not be",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 988240,
+    "dDurationMs": 7279,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "storing a range it's going to be storing\nthat depth value for a particular point",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 993759,
+    "dDurationMs": 6880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "that is going to be\nthere that that is going to be the",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 997120,
+    "dDurationMs": 7760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "center of each pixel right so at the\ncenter of each one of",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1002959,
+    "dDurationMs": 6721,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "each pixel here\ni'm going to have a depth value now we",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1007839,
+    "dDurationMs": 5521,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "call that that value\nz value",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1011440,
+    "dDurationMs": 5440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "and why is that i mean it should be sort\nof",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1014240,
+    "dDurationMs": 6800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "obvious to you all i think because\non image space this is x and this is y",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1020160,
+    "dDurationMs": 4720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "so\nz is going to be",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1023360,
+    "dDurationMs": 6079,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "towards you right\nx y z",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1026799,
+    "dDurationMs": 6721,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "so negative z is the direction that\nwe're looking at",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1031120,
+    "dDurationMs": 8880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "uh when we look at an image like this so\num all of the z values will be negative",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1037280,
+    "dDurationMs": 7440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "so the the z buffer\nis the buffer that stores all these",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1042000,
+    "dDurationMs": 6880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "depth values or z values\nand using those z values",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1046799,
+    "dDurationMs": 6641,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "we can determine\nwhich triangle is in front of which",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1050960,
+    "dDurationMs": 6880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "other triangle for example\nif i have another triangle like this",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1056160,
+    "dDurationMs": 6639,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "another blue triangle\ni can draw that triangle on top of",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1060320,
+    "dDurationMs": 6160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "the on this raster image\nand by comparing the z values i can",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1065280,
+    "dDurationMs": 5920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "determine\nwhich triangles in front of which one",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1069200,
+    "dDurationMs": 5280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "right and so if\nthis red triangle is in front of the",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1073200,
+    "dDurationMs": 5520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "blue triangle\nthen this blue triangle will only get",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1076960,
+    "dDurationMs": 5760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "these other pixels\nthat are not covered by the red triangle",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1081760,
+    "dDurationMs": 4960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "right\nso that's what z buffer rasterization",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1084720,
+    "dDurationMs": 5760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "will be able to do and and to be able to\ndo that i don't need to sort that my",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1088880,
+    "dDurationMs": 6640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "triangles at all i can render them in\nany order that i want",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1092400,
+    "dDurationMs": 9519,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "and the z buffer will figure out\nwill help me figure out which triangle",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1098640,
+    "dDurationMs": 7760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "is actually in front for that point\nand",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1103520,
+    "dDurationMs": 6960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "on and at the center of each pixel\nuh and of course",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1107840,
+    "dDurationMs": 6800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "with this it's perfectly okay for my\ntriangles to be overlapping it's",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1112559,
+    "dDurationMs": 5201,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "perfectly fine because i'm going to do\nthis comparison",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1116240,
+    "dDurationMs": 6240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "for each\npixel and for the center of each pixel",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1120720,
+    "dDurationMs": 6480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "so i'm going to do this comparison of\nwhich triangles in front",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1124480,
+    "dDurationMs": 6720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "separately independently for each pixel\nso",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1128400,
+    "dDurationMs": 6960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "which triangles and fonts\ncan be different for each pixel so for",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1134160,
+    "dDurationMs": 5680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "some\nsome pixels here the blue triangles in",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1137679,
+    "dDurationMs": 7041,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "front for some pixels the red triangles\nin front and that's perfectly fine so z",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1142320,
+    "dDurationMs": 8640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "buffer rasterization can definitely\nhandle this significant difficulty of",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1148480,
+    "dDurationMs": 6160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "the painters painter's algorithm you\nwill not have any problems with",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1152640,
+    "dDurationMs": 6000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "differentiating which triangles in front\nso all relative triangles perfectly fine",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1156799,
+    "dDurationMs": 4561,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "so um you know\nthere are",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1160480,
+    "dDurationMs": 3840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "there\nare some nice things about misogyny",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1162559,
+    "dDurationMs": 6321,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "there are some not so great things about\nthis algorithm as well just a side note",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1167280,
+    "dDurationMs": 4560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "one of the things that happened is that\nbased on the order in which you draw",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1170480,
+    "dDurationMs": 4640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "these triangles\nfor some of these pixels that",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1174240,
+    "dDurationMs": 5120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "i had\noverlapping triangles",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1177120,
+    "dDurationMs": 4640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "i needed to shade these these pixels\nmultiple times",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1180720,
+    "dDurationMs": 6160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "right i\nif i'm drawing the red triangle first",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1184240,
+    "dDurationMs": 7280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "i'm going to shade the red triangle and\nthen i'm drawing the blue triangle so",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1189200,
+    "dDurationMs": 6560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "i'm sort of going to paint over it so\nit's very much like the painters",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1192960,
+    "dDurationMs": 7920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "algorithm in in that concept but i don't\nneed to pre-sort anything so i can do do",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1198400,
+    "dDurationMs": 6440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "the the sorting on the fly using the z\nbuffer that's been the advantage of the",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1203760,
+    "dDurationMs": 5560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "z buffer\nrasterization",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1206400,
+    "dDurationMs": 6639,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "so um i can also do\nanti-aliasing here right so i can",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1211600,
+    "dDurationMs": 6640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "actually figure out\nwhat percentage of my pixels are covered",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1216320,
+    "dDurationMs": 6239,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "with which triangle\nso in this case you know um this is like",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1220799,
+    "dDurationMs": 6561,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "the\nhand-drawn traffic and anti-aliasing",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1225840,
+    "dDurationMs": 5280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "and it should look like something like\nthat it is possible to do this although",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1229520,
+    "dDurationMs": 5039,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "it is\nquite a bit",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1232960,
+    "dDurationMs": 4640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "difficult there are some difficulties\nassociated with that but",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1236720,
+    "dDurationMs": 5680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "the\nthe simplest thing you can do",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1239679,
+    "dDurationMs": 6880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "to get an anti-aliased image like this\nwith z buffer rasterization",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1244799,
+    "dDurationMs": 6481,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "the simplest thing you can do\nis to have",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1248640,
+    "dDurationMs": 6640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "multiple samples per pixel\nit's a very very simple idea very very",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1253600,
+    "dDurationMs": 4800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "widely used idea\nso this is called super sample",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1256960,
+    "dDurationMs": 5680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "antioxidant\nin this case in in this particular case",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1260720,
+    "dDurationMs": 6959,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "that i'm showing here i have four\nsamples per pixel so i could be using",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1265039,
+    "dDurationMs": 7921,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "four or f or or more i could be using\nany number basically but our gpus that",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1271120,
+    "dDurationMs": 5840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "implement z-buffer acidization will only\nsupport a few",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1274480,
+    "dDurationMs": 8160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "values uh i believe they support\nfour eight sixteen um i don't know if",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1280000,
+    "dDurationMs": 6080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "they go beyonce i don't believe so but\nanyhow it doesn't really matter your gpu",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1284400,
+    "dDurationMs": 6000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "may or may not support all of these\nnotes but this is um",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1288240,
+    "dDurationMs": 5120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "a typical thing to do super simple\nuntitled scene",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1292000,
+    "dDurationMs": 8480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "so\nthis is very much like actually",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1297039,
+    "dDurationMs": 7601,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "rendering a much higher resolution image\nand then sort of",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1302000,
+    "dDurationMs": 5679,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "down sampling it to a smaller image and\nin this case i am storing",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1306880,
+    "dDurationMs": 6799,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "four\ncolor plus depth values per pixel",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1311520,
+    "dDurationMs": 7360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "because i'm using forex super sample\nanti-aliasing if i use ajax or 16x i'm",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1317120,
+    "dDurationMs": 5919,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "going to be using that much more per\npixel right so this is",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1321280,
+    "dDurationMs": 7519,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "kind of expensive\nas you can imagine because this uh",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1326080,
+    "dDurationMs": 7440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "what we call frame buffer that contains\nthe depth values and the color values",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1331679,
+    "dDurationMs": 5761,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "it's going to be it's going to take up a\nlot of storage so that makes the whole",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1335520,
+    "dDurationMs": 5279,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "rendering process a lot more expensive\nalso",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1338559,
+    "dDurationMs": 5521,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "i am going to be doing a lot more\nshading operations here like each one of",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1343280,
+    "dDurationMs": 3600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "these\nsamples",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1345600,
+    "dDurationMs": 6240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "per pixel\ni'm gonna have to shade them so in this",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1349360,
+    "dDurationMs": 7199,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "case i am doing four times the shading\noperations as i would do",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1354159,
+    "dDurationMs": 7121,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "otherwise to compute the colors of these\npixels so if i had only one sample",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1359200,
+    "dDurationMs": 6479,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "without any antioxidant\ni would only shade each pixel",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1363679,
+    "dDurationMs": 5761,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "once okay some pixels will get shaded\nmultiple times because i have",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1367039,
+    "dDurationMs": 6161,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "overlapping triangles but beyond that\neach triangle",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1370960,
+    "dDurationMs": 4560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "will invoke one shading operation per\npixel",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1374400,
+    "dDurationMs": 5759,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "at most\nright but when i have multiple samples",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1377760,
+    "dDurationMs": 8720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "per pixel i'm going to be shading those\nthose pixels multiple times but i can",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1383039,
+    "dDurationMs": 5681,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "get very very good on dialysis\npeople",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1387520,
+    "dDurationMs": 5200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "thought about like i'm going to talk\nabout super sample anti-aliasing i must",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1390720,
+    "dDurationMs": 6880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "also mention monthly sample i'm telling\nyou saying that's a funny name actually",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1394960,
+    "dDurationMs": 6320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "uh msaa that's a multi-sample antenna\nit's a",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1398880,
+    "dDurationMs": 6080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "it's a\nit's a mix between not doing",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1403280,
+    "dDurationMs": 5519,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "anti-leasing and doing super sample\nanti-releasing the thing is what we're",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1407120,
+    "dDurationMs": 5200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "trying to figure out with multi-sample\nanti-releasing is",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1410559,
+    "dDurationMs": 5041,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "we're saying that we can compute the\ncolor values just fine using just one",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1414640,
+    "dDurationMs": 6480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "sample\none sample per pixel but the depth",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1418559,
+    "dDurationMs": 6000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "needs to be sampled more densely so i\ncan figure out",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1422480,
+    "dDurationMs": 6240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "which triangles in front of which one\nmore accurately",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1426080,
+    "dDurationMs": 5680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "so with multi-sample anti-aliasing our\ngpus will store",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1430559,
+    "dDurationMs": 5841,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "multiple\ndepth samples multiple z values per",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1434320,
+    "dDurationMs": 5040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "pixel\nbut",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1437200,
+    "dDurationMs": 7760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "a collection of z values will be\nassociated with one fragment and that",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1441840,
+    "dDurationMs": 6240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "one fragment will be shaded only once\nand i'm going to store a single color",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1446799,
+    "dDurationMs": 6081,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "value\nthat will be associated with more of",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1450080,
+    "dDurationMs": 6000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "these pixel samples\nso",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1453760,
+    "dDurationMs": 5760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "multi-sample anxiety thing is\nsignificantly cheaper because that's",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1457840,
+    "dDurationMs": 5920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "because i don't have to store a separate\ncolor value",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1460880,
+    "dDurationMs": 5440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "per sub pixel sample so these are soft\npixel samples right",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1465440,
+    "dDurationMs": 5119,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "all right\nmoving back forget about anti-aliasing",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1468640,
+    "dDurationMs": 5760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "for for for a second and one of the\nreasons why antioxidant becomes a little",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1472640,
+    "dDurationMs": 5680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "difficult to do and we kind of need to\ndo this super sampling or multi-sampling",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1476640,
+    "dDurationMs": 6080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "kind of things\nis is that with",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1480240,
+    "dDurationMs": 6720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "z buffer rasterization\nwhat is really difficult is handling",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1485120,
+    "dDurationMs": 5439,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "transparency\nso if i have opaque triangles like this",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1489360,
+    "dDurationMs": 4559,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "it's fine\nit works just okay",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1492320,
+    "dDurationMs": 5359,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "but if i have\na",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1495039,
+    "dDurationMs": 7601,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "a sort of semi-transparent triangle like\nin this case",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1498960,
+    "dDurationMs": 6640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "things get a bit more difficult\nnow",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1504080,
+    "dDurationMs": 6560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "in this case\nz-buffer acidization pure z-buffer",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1507440,
+    "dDurationMs": 8479,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "rationalization will require sort of\nordering of my triangles",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1513200,
+    "dDurationMs": 5359,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "so if i order my triangles from back to\nfront",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1516799,
+    "dDurationMs": 5841,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "i'm going to be fine\nso if i just draw the the blue triangle",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1521600,
+    "dDurationMs": 3520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "first\nin this case because blue triangle is at",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1524080,
+    "dDurationMs": 6880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "the back\nand then i draw the red triangle on top",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1528320,
+    "dDurationMs": 7359,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "i can generate this image using alpha\nblending without any problems we wrote",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1532880,
+    "dDurationMs": 6720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "down alpha blending you know the concept\nso we can do all the blending here and",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1537520,
+    "dDurationMs": 5759,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "and we're going to be okay right so\nevery time i have new fragment coming in",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1541440,
+    "dDurationMs": 6239,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "i just blend it with the previous\nfragment and i'm going to be fine",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1545360,
+    "dDurationMs": 6960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "so i can actually produce this image\nnot a problem none whatsoever but",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1551520,
+    "dDurationMs": 4639,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "but\nif i render this",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1554000,
+    "dDurationMs": 6159,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "if i render these triangles in the\nreverse order",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1557840,
+    "dDurationMs": 6880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "if i render this semi-transparent red\ntriangle first",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1561840,
+    "dDurationMs": 7520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "and then i try to render the blue\ntriangle",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1567039,
+    "dDurationMs": 6000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "then i'm going to be in trouble\nbecause when i try to",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1571279,
+    "dDurationMs": 8081,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "when i look at\nthe the pixels over here that",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1575840,
+    "dDurationMs": 7520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "where the blue and red triangles overlap\nthe depth values",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1581120,
+    "dDurationMs": 6080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "will store the depth values of my red\ntriangle",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1585200,
+    "dDurationMs": 5440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "so z buffer rasterization will say hey\nthe blue triangle you're you're behind",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1589679,
+    "dDurationMs": 4641,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "so\ni'm not going to draw you",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1592159,
+    "dDurationMs": 7441,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "right you're behind the data that\nalready exists on this pixel",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1596840,
+    "dDurationMs": 5480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "so you're gone you're throwing away so\ni'm not getting the correct image now",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1601360,
+    "dDurationMs": 3919,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "right\nbecause uh",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1603440,
+    "dDurationMs": 6479,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "the semi-transparent supposedly\nsemi-transparent",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1606880,
+    "dDurationMs": 5679,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "the red triangle is completely covering\nthe",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1611200,
+    "dDurationMs": 4800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "the blue triangle\nfor some pixels right so i am not",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1614799,
+    "dDurationMs": 6401,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "getting\nthis image that that i should get",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1618640,
+    "dDurationMs": 8240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "all right so that is a problem with the\nz buffer westernization that you kind of",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1624640,
+    "dDurationMs": 6480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "figure out different ways of of dealing\nwith so with",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1628559,
+    "dDurationMs": 7441,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "to summarize with zebra rasterization\nit can handle intersecting geometry just",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1633600,
+    "dDurationMs": 5679,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "fine we're not having any problems that\nthe painters algorithm was suffering",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1638080,
+    "dDurationMs": 6240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "from\nbut it is having",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1642080,
+    "dDurationMs": 6640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "trouble figuring out which triangle is\nvisible we call that the visibility",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1646159,
+    "dDurationMs": 6000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "problem uh it's having some trouble with\nvisibility when it comes to",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1650559,
+    "dDurationMs": 5681,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "semi-transparent primitive\nsemi-transparent triangles okay",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1655200,
+    "dDurationMs": 5199,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "so\nit needs sorting for transparency",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1658799,
+    "dDurationMs": 5120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "and in that case just like in the\npainter's algorithm if you just sort",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1662240,
+    "dDurationMs": 5360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "your semi-transparent primitive\nsemi-transparent triangles and you draw",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1665840,
+    "dDurationMs": 5520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "them from back to front you're going to\nbe okay",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1669039,
+    "dDurationMs": 5841,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "but it will require that that sorting so\nthere are methods out there that work on",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1673360,
+    "dDurationMs": 4240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "gpu you might have heard some of them\nthat do",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1676159,
+    "dDurationMs": 4400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "what we call order independent\ntransparency",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1678880,
+    "dDurationMs": 5760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "they sort of get around z buffer\nrasterization and they",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1683039,
+    "dDurationMs": 4961,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "they don't actually do zebo for\nrasterization because that's the only",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1686000,
+    "dDurationMs": 6640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "way to to get around this\nso what they do is sort of closer to",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1690880,
+    "dDurationMs": 5840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "another rasterization based rendering\nalgorithm",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1693679,
+    "dDurationMs": 7681,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "that is the a buffer rasterization\nuh above rasterization is very closely",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1699039,
+    "dDurationMs": 6880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "related to z buffer rasterization but\nthe important thing here is that it can",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1703279,
+    "dDurationMs": 7520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "handle order independent transparency\nbut it will require",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1708080,
+    "dDurationMs": 6880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "more and more memory and sort of dynamic\nmemory allocation that that that's the",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1712640,
+    "dDurationMs": 7120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "cost of that so a buffer rasterization\nis an algorithm that is used for",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1717360,
+    "dDurationMs": 6640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "offline software rendering the launch\nbecause you can get very high quality",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1721520,
+    "dDurationMs": 6080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "images with a buffer rasterization it\ncan give you super high quality",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1725679,
+    "dDurationMs": 6240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "anti-aliasing and you can do that very\ncheaply",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1729520,
+    "dDurationMs": 5680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "but it has this extra cost of\nsort of",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1733520,
+    "dDurationMs": 5200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "handling dynamic\nframe buffer memory",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1736799,
+    "dDurationMs": 7760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "and the way it works is actually very\nvery similar to to zero for except that",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1741919,
+    "dDurationMs": 8640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "for each one of my pixels here i'm not\njust storing one color plus depth value",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1747840,
+    "dDurationMs": 7760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "but i'm going to be storing depth plus\ncolor value and also the coverage like",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1753200,
+    "dDurationMs": 5839,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "what percent what part\nof the pixel that my primitive is",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1758080,
+    "dDurationMs": 5120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "covering\nand i'm going to be storing a link list",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1761760,
+    "dDurationMs": 4799,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "of\ndifferent fragments that correspond to",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1765440,
+    "dDurationMs": 4880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "that pixel\nfor for each pixel i'm going to have a",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1768640,
+    "dDurationMs": 5360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "linked list of fragments and i'm going\nto be storing this linked list until the",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1772559,
+    "dDurationMs": 6480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "rendering is done\nand that's the reason why it requires a",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1776559,
+    "dDurationMs": 6161,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "lot more and a lot more memory and a lot\nmore dynamic memory",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1780799,
+    "dDurationMs": 5441,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "uh while you're rendering because it\nneeds to maintain this this linked list",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1784960,
+    "dDurationMs": 5839,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "and because it\nbecause it maintains this linked list",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1788480,
+    "dDurationMs": 6480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "now i can draw things in in arbitrary\norder let's say that i have i have two",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1792640,
+    "dDurationMs": 4800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "fragments for for this particular pixel\nhere",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1796080,
+    "dDurationMs": 5040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "i'm not showing the background i can\nhave as many fragments as i want it",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1798960,
+    "dDurationMs": 6959,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "doesn't matter so basically i i have\nthis",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1802240,
+    "dDurationMs": 8640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "i have something here uh for that pixel\nand i'm drawing my next triangle that's",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1808399,
+    "dDurationMs": 6561,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "sort of behind the red triangle right\nand with this order with a buffer",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1812799,
+    "dDurationMs": 7120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "resonation i can easily\nyou know put the data related to my new",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1817440,
+    "dDurationMs": 8239,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "triangle in between here right so i'm\nnot losing any information and i can get",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1822320,
+    "dDurationMs": 8239,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "perfect antioxidant and it works just\njust beautifully without any problems",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1828080,
+    "dDurationMs": 6000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "without creating any artifacts and\ni do not need to do any kind of super",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1832880,
+    "dDurationMs": 6720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "sampling\nor even multi multi-sampling right",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1836960,
+    "dDurationMs": 6319,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "but i need to sort of manage this\ndynamic memory and actually this sort of",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1842240,
+    "dDurationMs": 5360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "thing\nhappens a lot you may think that oh it",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1845919,
+    "dDurationMs": 6161,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "only happens when i have two triangles\nthat overlap it actually does happen",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1850559,
+    "dDurationMs": 5761,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "when you're using antioxidant and you\nhave two triangles that are next to each",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1853679,
+    "dDurationMs": 5681,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "other like along the edge i am going to\nget",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1857120,
+    "dDurationMs": 6240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "multiple triangles corresponding to the\nsame pixel and you kind of need to",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1861679,
+    "dDurationMs": 5840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "handle those cases really well and they\nhappen a lot all over the place when",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1865120,
+    "dDurationMs": 5679,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "you're rendering so this is not a rarity\nit's not rare that you're gonna have",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1868799,
+    "dDurationMs": 6880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "multiple fragments per pixel you're\ngonna have a lot of those when you're",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1872640,
+    "dDurationMs": 7279,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "rendering especially if you're rendering\nhigh quality scenes with lots and lots",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1878320,
+    "dDurationMs": 6239,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "of triangles with very very small\ntriangles this sort of thing can be very",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1882720,
+    "dDurationMs": 5520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "very expensive\nand and that's why it's it's used for",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1886799,
+    "dDurationMs": 7760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "offline rendering\nnot for gpu rendering right although you",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1891519,
+    "dDurationMs": 8400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "know there are variants of this idea\nthat is implemented on the gpus to give",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1897679,
+    "dDurationMs": 6161,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "some sort of some limited form of order\nindependent transparency",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1901760,
+    "dDurationMs": 5759,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "uh on the gpu today\nso it's possible to implement parts of",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1905440,
+    "dDurationMs": 6479,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "this with modern gpus\nalthough if you're sort of disabling the",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1909600,
+    "dDurationMs": 6000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "z buffer component of your gpu\nrasterization and you're sort of",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1913679,
+    "dDurationMs": 8161,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "replacing it with some software handled\na buffer like algorithm",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1918480,
+    "dDurationMs": 7280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "all right so not supported by gpus at\nleast natively although yeah you can you",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1924399,
+    "dDurationMs": 6081,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "can do a lot of things in software on\nthe gpu",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1927679,
+    "dDurationMs": 8480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "all right so this was a buffer another\nvery very popular rendering algorithm",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1933679,
+    "dDurationMs": 6801,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "is called writes so\nthat is red red short for renders",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1938640,
+    "dDurationMs": 4639,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "everything you ever saw\nyeah so this is uh",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1942159,
+    "dDurationMs": 4681,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "uh\nthis is actually very very old image",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1945840,
+    "dDurationMs": 6000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "from\n1980s",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1948559,
+    "dDurationMs": 6801,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "rather than the pixar studios back then\nand rendered using the the reyes",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1953919,
+    "dDurationMs": 8401,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "rendering algorithm\nand then the idea is actually quite",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1959760,
+    "dDurationMs": 7519,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "similar it's still rasterization right\nwith reyes what it does is that so back",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1965200,
+    "dDurationMs": 6560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "in the day in the 80s people were using\nall sorts of different data structures",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1969200,
+    "dDurationMs": 6319,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "for representing 3d models so we were\nnot we were not all using polygonal",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1974000,
+    "dDurationMs": 5519,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "meshes everywhere\npeople were using other types of objects",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1977679,
+    "dDurationMs": 6000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "as well for example via\nbezier patches for example or nerve",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1981200,
+    "dDurationMs": 6800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "surfaces they were a lot more popular\nthan than they are today",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1985760,
+    "dDurationMs": 6080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "so the idea there is that you take a\nsurface defined in whatever thing you",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1990159,
+    "dDurationMs": 6161,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "like and then you dice it out into\nsmaller and smaller and smaller pieces",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1994559,
+    "dDurationMs": 5120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "smaller and smaller and smaller and\nsmaller pieces",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 1997919,
+    "dDurationMs": 6561,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "all the way down to\nsomething like something very small that",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2002399,
+    "dDurationMs": 6801,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "is smaller than a pixel\nand that those are called micro polygons",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2007519,
+    "dDurationMs": 6801,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "so with radius algorithm you would take\na primitive and you you dice it all the",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2011679,
+    "dDurationMs": 6161,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "way down to these small super small\nmicro polygons",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2015840,
+    "dDurationMs": 7439,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "and then you can you can figure out the\nvisibility of micropolygons so you you",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2020720,
+    "dDurationMs": 5920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "uh work with soft pixel uh level\noperations",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2024640,
+    "dDurationMs": 6560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "to figure out the visibility right so\nit's the still the same idea the the",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2029200,
+    "dDurationMs": 6400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "important part of that is\nthis this aggressive",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2033360,
+    "dDurationMs": 7120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "subdivision so instead of taking a giant\ntriangle and figuring out all of the",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2037760,
+    "dDurationMs": 7360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "pixels that it intersects with ray's\nalgorithm will just take that primitive",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2042960,
+    "dDurationMs": 5439,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "and dice it up all the way down to very\nvery tiny primitives and then try to",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2047279,
+    "dDurationMs": 5441,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "figure out\nwhere those are relatively each other",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2050960,
+    "dDurationMs": 5040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "right it's still the same idea but the\nalgorithm wise it's very different as",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2054720,
+    "dDurationMs": 6399,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "you can guess\nthis is actually quite expensive",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2058480,
+    "dDurationMs": 7280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "but it allows you to\nadd things like displacement mapping for",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2063839,
+    "dDurationMs": 6161,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "example so you can take each one of\nthese micro polygons and you you can",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2068000,
+    "dDurationMs": 6000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "move them based on some texture space\nvalue",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2071040,
+    "dDurationMs": 7280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "so your primitives don't have to be flat\nprimitives or even simple curved",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2076079,
+    "dDurationMs": 6320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "primitives they can they can have some\nreally complex shapes",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2080240,
+    "dDurationMs": 6879,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "so this this allows you to\nrelatively easily define very complex",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2084720,
+    "dDurationMs": 6560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "geometry and in the end yes this is an\nexpensive rendering algorithm it's not",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2088960,
+    "dDurationMs": 7520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "suitable for rendering on the gpu\nso it's not implemented on the gpus",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2092960,
+    "dDurationMs": 8080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "today but it is used for rendering even\ntoday actually it is used for rendering",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2098720,
+    "dDurationMs": 8639,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "here there are some\nmore recent images rendered using",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2104800,
+    "dDurationMs": 5840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "renderman renderman is pixar's rendering\nsoftware",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2108480,
+    "dDurationMs": 4560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "that they use for rendering their movies\nand",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2111680,
+    "dDurationMs": 5280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "renderman is\nthe reyes renderer there are other",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2114960,
+    "dDurationMs": 6960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "rayous renderers out there as well but\nrenderman is is the one that sort of",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2119440,
+    "dDurationMs": 6240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "started this this whole idea\nand it's all data structure and",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2123359,
+    "dDurationMs": 8000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "everything is defined around this\nconcept of reyes rendering right",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2128640,
+    "dDurationMs": 5760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "so it's a very very popular very very\npopular rendering algorithm even used",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2133119,
+    "dDurationMs": 6801,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "today\nbut today it's often used in conjunction",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2138079,
+    "dDurationMs": 5441,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "in conjunction with\nray tracing",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2141359,
+    "dDurationMs": 7441,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "because ray tracing will allow us to do\na lot more than just figuring out what",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2146320,
+    "dDurationMs": 5759,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "triangle corresponds to what pixel of\nthe screen it will allow us to do a lot",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2150960,
+    "dDurationMs": 4639,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "more than that\nthat's what makes ray tracing really",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2153599,
+    "dDurationMs": 5281,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "really valuable so\nrenderman was one of the last renders to",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2157920,
+    "dDurationMs": 5199,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "sort of\nadopt ray tracing because it doesn't",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2161359,
+    "dDurationMs": 4961,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "really fit well with ray's sort of\nrendering",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2164240,
+    "dDurationMs": 6800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "but eventually they did and\nso they're they're using it as well",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2168800,
+    "dDurationMs": 6319,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "so\nlet's talk about ray tracing",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2173440,
+    "dDurationMs": 5360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "i'm gonna use that as the segway to talk\nabout ray tracing because i said we need",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2176880,
+    "dDurationMs": 6479,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "raytracing so let's let's see what this\nthing is and why this is important",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2181440,
+    "dDurationMs": 5840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "all right now i'd like to talk about ray\ntracing in the context of rasterization",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2185599,
+    "dDurationMs": 6161,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "i find it quite helpful so i'm going to\nstart with comparing",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2189359,
+    "dDurationMs": 6720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "rationalization and ray tracing right so\nrasterization is what we've been talking",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2194079,
+    "dDurationMs": 6801,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "about and if you think about the\nalgorithm of rasterization for any of",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2198640,
+    "dDurationMs": 8080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "these algorithms that we talked about it\nsort of looks like a for loop like this",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2203680,
+    "dDurationMs": 6720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "right so we start with the primitives\nand and there's a for loop going through",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2208720,
+    "dDurationMs": 7040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "all of our primitives\nand for each primitive i am figuring out",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2213200,
+    "dDurationMs": 6399,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "which pixels of my\nraster image",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2217040,
+    "dDurationMs": 6319,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "that primitive corresponds to\nso different drasticization based",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2221200,
+    "dDurationMs": 6639,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "algorithms handle that\nsomewhat differently but nonetheless",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2225200,
+    "dDurationMs": 6720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "they all they all do something like this\nright they all have a something like a",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2230079,
+    "dDurationMs": 6241,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "for loop that goes over all the\ntriangles and it will figure out where",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2234240,
+    "dDurationMs": 6599,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "the pixels are that correspond to each\none of these triangles",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2238079,
+    "dDurationMs": 8321,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ray tracing will do the opposite so sort\nof flips the",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2243119,
+    "dDurationMs": 7521,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "the random process and it starts with\npixel samples",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2248079,
+    "dDurationMs": 7201,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "it starts with the pixels for each pixel\nsample ray tracing will find the closest",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2253280,
+    "dDurationMs": 4880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "primitive so it's\nit you can actually think of this as",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2256960,
+    "dDurationMs": 6320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "like the\nalmost like the inverse way of",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2261040,
+    "dDurationMs": 5680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "doing rendering the inverse operation\nthat actually does the same thing so i",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2265040,
+    "dDurationMs": 5760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "don't want to call it the inverse of\nrasterization it's not quite true",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2268640,
+    "dDurationMs": 6000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "because there's still producing a raster\nimage they're producing the same output",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2272880,
+    "dDurationMs": 5199,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "but they're they're they're doing this\noperation so drag racing does the",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2276640,
+    "dDurationMs": 5520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "backwards operation of what\nrasterization does rasterization starts",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2280320,
+    "dDurationMs": 6960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "with the vector image\nand from the vector image it's going to",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2284960,
+    "dDurationMs": 6720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "the pixels raytracing starts with the\npixel samples and from pixel samples it",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2289839,
+    "dDurationMs": 6401,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "tries to figure out\nwhich primitives each pixel sample will",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2294800,
+    "dDurationMs": 5279,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "correspond to\nright",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2297119,
+    "dDurationMs": 7281,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "so i'm going to show you this slide that\nwe we looked at earlier when we were",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2301920,
+    "dDurationMs": 7439,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "talking about transformations\nwith rasterization i have perspective",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2306480,
+    "dDurationMs": 6560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "transformation here i have the camera\nset up over here",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2311040,
+    "dDurationMs": 6799,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "with rasterization we know what it does\nhere i'm going to take each triangle and",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2315359,
+    "dDurationMs": 6000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "i'm going to figure out where it falls\non the raster image and i'm going to",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2319520,
+    "dDurationMs": 5760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "draw it on the image and then i'm going\nto take the next triangle and i'm going",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2323119,
+    "dDurationMs": 8161,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "to draw the next triangle so with\nwhatever rasterization algorithm we use",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2328480,
+    "dDurationMs": 6800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "this is the the procedure that we follow\nwith with ray tracing",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2333680,
+    "dDurationMs": 5840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "we're going to start with\nwe're going to start with all the",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2336320,
+    "dDurationMs": 8000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "triangles at once the entire scene\nright actually we don't even need to",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2342160,
+    "dDurationMs": 5439,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "define this perspective projection\nvolume",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2345359,
+    "dDurationMs": 7361,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "we don't even need to have this this\nlinear perspective at all so i'm going",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2349920,
+    "dDurationMs": 6400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "to just throw it away it doesn't matter\nwhat's important is",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2354400,
+    "dDurationMs": 5199,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "what's important is where my screen is\nwhere my pixels are",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2358000,
+    "dDurationMs": 7119,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "in 3d space\nso this is my pixel sample and if i know",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2362560,
+    "dDurationMs": 7360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "the position of my pixel sample in this\nthis camera space",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2366960,
+    "dDurationMs": 6879,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "i can generate array from where my\ncamera is",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2371520,
+    "dDurationMs": 6400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "into that pixel\nall right so the next thing i'm going to",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2375599,
+    "dDurationMs": 5361,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "do is i'm going to follow this ray\ni'm going to trace this ring and figure",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2379760,
+    "dDurationMs": 3760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "out\nwhere this ray",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2382720,
+    "dDurationMs": 6160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "would\nintersect with my first primitive in",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2386000,
+    "dDurationMs": 6720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "this case it intersected with the red\ntriangle",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2390000,
+    "dDurationMs": 7760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "so i found the closest point\nthat's closest point in the scene that i",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2394480,
+    "dDurationMs": 6800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "will be seeing through this pixel sample\nand then i can do my shading operation",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2399760,
+    "dDurationMs": 5599,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "and figure out what the color is and i\nput that color for that sample and i'm",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2403359,
+    "dDurationMs": 6201,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "pretty much done\nand one of the beauties of this sort of",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2407680,
+    "dDurationMs": 8639,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "rendering is that handling\nsemi-transparent objects becomes quite",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2412720,
+    "dDurationMs": 8080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "trivial actually so if my triangle red\ntriangle is not opaque",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2418720,
+    "dDurationMs": 6720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "and so it's sort of semi-transparent and\ni'm sort of seeing through it",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2423040,
+    "dDurationMs": 6559,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "then all i got to do is i can just\ncontinue tracing that right right i can",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2427920,
+    "dDurationMs": 5520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "continue tracing that ray\nand i find the next intersection",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2431760,
+    "dDurationMs": 7760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "and then i shade the next intersection\nand i i can do the the auto blending",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2436880,
+    "dDurationMs": 8239,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "with with this pixel over here just to\nbe clear we typically do offer blending",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2441760,
+    "dDurationMs": 7440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "from back to front but you don't have to\nyou can do all the blending from front",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2447119,
+    "dDurationMs": 5921,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "to back as well as long as you know the\norder as long as you",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2451200,
+    "dDurationMs": 5200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "you do either front to back or back to\nfront but you can't mix and match but",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2455359,
+    "dDurationMs": 5521,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "you can't\nget the the fragments in random order",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2458480,
+    "dDurationMs": 5520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "and do try to do alpha blending but you\ncan do awful planning from front to back",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2462480,
+    "dDurationMs": 4960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "or from back to front either way it's\nfine",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2464880,
+    "dDurationMs": 8160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "and with with ray tracing we can easily\ndo it from front to back",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2470079,
+    "dDurationMs": 7760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "and you know we can continue until the\npixel is completely covered and",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2475040,
+    "dDurationMs": 9039,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "there's no see-through object right\nso that's the idea of of ray tracing and",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2481839,
+    "dDurationMs": 5361,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "to form the image\nwhat i'm going to need to do is i'm",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2485359,
+    "dDurationMs": 6720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "going to have to do the same thing\nfor all of my pixel samples",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2489839,
+    "dDurationMs": 6561,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "that form my master image\nand you know i don't have to use one",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2494160,
+    "dDurationMs": 6800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "sample per pixel if i want to get nice\nuntie everything i can have multiple",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2498560,
+    "dDurationMs": 5600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "samples per pixel just like the z buffer\nrasterization",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2502400,
+    "dDurationMs": 4880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "i can have multiple samples per pixel i\ncan only have just one sample per pixel",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2505760,
+    "dDurationMs": 4720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "it doesn't matter for each one of my\npixel samples",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2508880,
+    "dDurationMs": 4640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "i'm going to be doing the same operation\ni'm going to be sending array through",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2511760,
+    "dDurationMs": 7040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "them and figure out\nwhere the ray will intersect with my",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2515760,
+    "dDurationMs": 7120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "object and i shade them and eventually\ni'm going to get my",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2520560,
+    "dDurationMs": 7600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "final image like this\nso as you can see it can handle the semi",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2525839,
+    "dDurationMs": 7121,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "transparency very nicely as well so it\nall works out and everything is great",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2530800,
+    "dDurationMs": 2160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "but",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2533200,
+    "dDurationMs": 6000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "but\nbut",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2537119,
+    "dDurationMs": 6161,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "this is not what makes ray tracing super\nimportant yeah it can handle",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2540960,
+    "dDurationMs": 6320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "transparency and yes it is definitely an\nadvantage",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2544400,
+    "dDurationMs": 7600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "but it actually gives us\nthings that are much more important than",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2549680,
+    "dDurationMs": 6080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "doing this much more important just just\ndoing this",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2553839,
+    "dDurationMs": 6240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "one of the biggest advantages of ray\ntracing",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2557119,
+    "dDurationMs": 7361,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "is that it can it allow us to do a very\nrealistic shading",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2562319,
+    "dDurationMs": 8161,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "because we will be able to use the same\nconcept the same mechanism",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2567359,
+    "dDurationMs": 6960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "to do very realistic shading operations\nand this is not something that",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2572240,
+    "dDurationMs": 7040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "rasterization based renders provide but\nraytracing based renders give us this",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2576640,
+    "dDurationMs": 6800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ability to use the same idea just\nsending race to the scene and figure out",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2581599,
+    "dDurationMs": 7520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "where things are we will use the same\nidea to do all sorts of interesting",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2585920,
+    "dDurationMs": 7439,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "operations to get realistic shading and\nthat's how we produce realistic looking",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2591440,
+    "dDurationMs": 7280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "images and that's why\nray tracing is the standard for offline",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2597200,
+    "dDurationMs": 6960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "high quality rendering in computer\ngraphics so any of the you know",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2602079,
+    "dDurationMs": 4801,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "super realistic lifelike images that you\nsee",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2605440,
+    "dDurationMs": 5200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "i can guarantee you that they're\nrendered using gray tracing and there's",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2608640,
+    "dDurationMs": 5760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "it's very very hard to get things\nlooking realistic using rasterization",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2612400,
+    "dDurationMs": 6080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "based renderers with ray tracing there\nare all sorts of algorithms that use the",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2616720,
+    "dDurationMs": 6879,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "concept of ray tracing to get realistic\nimages let me give you an example",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2621040,
+    "dDurationMs": 7920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "so just a very simple example here's my\nscene in my scene i have a teapot and a",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2626640,
+    "dDurationMs": 6640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "flat plane underneath all right\nso i'm doing range racing i'm rendering",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2630880,
+    "dDurationMs": 5680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "with ray tracing so here's one of my\npixel samples i'm going to generate the",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2635440,
+    "dDurationMs": 4960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ray\nthat goes through that pixel sample now",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2638560,
+    "dDurationMs": 7600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "i'm going to call this ray\na primary ray so we call this this ray a",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2643599,
+    "dDurationMs": 6401,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "primary array because it's generated\nfrom the camera",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2647680,
+    "dDurationMs": 8000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "so all rights generated from the camera\nthat go through pixel samples we're",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2652720,
+    "dDurationMs": 7760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "going to call them primary rates right\nand i trace this primary array",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2657839,
+    "dDurationMs": 6881,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "and this primary ray is going to hit\nsomething in my z",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2663040,
+    "dDurationMs": 6559,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "let's say that it's hitting this plane\nover here now at that point at that",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2667280,
+    "dDurationMs": 7120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "point when i'm doing shading\ni can generate another ray",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2672720,
+    "dDurationMs": 4879,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "for example i can generate a radius like\nthis",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2675760,
+    "dDurationMs": 5839,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "now this will be what we call a\nsecondary ray we call it secondary",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2679839,
+    "dDurationMs": 5760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "there's no tertiary or anything we only\nhave primary and secondary rays",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2683359,
+    "dDurationMs": 5681,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "secondary rays are all rays that are\ngenerated",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2687200,
+    "dDurationMs": 5200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "while doing shading\nokay",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2690560,
+    "dDurationMs": 5759,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "any kind of ray that we generate that is\nnot generated from the camera we call it",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2694560,
+    "dDurationMs": 5440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "a secondary ray\nuh and in this case i'm using the",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2698160,
+    "dDurationMs": 7760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "secondary ray\nto do reflections to figure out",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2703200,
+    "dDurationMs": 7360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "reflections so for example if this plane\nwas a mirror-like object near like",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2708480,
+    "dDurationMs": 7680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "material then i would see the\nreflections of my teapot right or",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2714160,
+    "dDurationMs": 5679,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "whatever is whatever else is in the\nscene",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2717119,
+    "dDurationMs": 8561,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "so i am going to be using the same\nmechanics of ray tracing to figure out",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2723200,
+    "dDurationMs": 5840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "the reflections that i will be seeing\non on this object",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2727359,
+    "dDurationMs": 5921,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "and for that i'm generating a new ray\nwith a reflected direction and then i'm",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2731520,
+    "dDurationMs": 6160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "going to traverse that ray\nnow and i'm finding where it stacks and",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2736160,
+    "dDurationMs": 6240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "i can shade that point\nand this way i can get",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2740240,
+    "dDurationMs": 6320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "very nice looking\nproper",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2743280,
+    "dDurationMs": 6559,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "reflections on my reflective surfaces\nright so",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2748640,
+    "dDurationMs": 6400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "this is\nwhere the power of ray tracing is hidden",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2752640,
+    "dDurationMs": 6479,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "because rasterization based renders will\nnot give us",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2756560,
+    "dDurationMs": 6559,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "any sort of help to do things like this\nbecause rasterization based renderer",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2760800,
+    "dDurationMs": 5360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "will take a triangle at a time and put\nit on the screen and they're done with",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2765359,
+    "dDurationMs": 4881,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "it\nall right anything else you want to do",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2768480,
+    "dDurationMs": 6960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "you're on your own your rasterization\nbase render will not help you at all but",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2772880,
+    "dDurationMs": 6719,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "the rage racing base render will allow\nyou to generate rays",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2777280,
+    "dDurationMs": 5440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "and to do all sorts of different queries\nby generating secondary rays during",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2781680,
+    "dDurationMs": 5439,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "shading\nand that's where the power of ray",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2784640,
+    "dDurationMs": 5760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "tracing is hidden and those secondary\nrays are used for all sorts of purposes",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2788880,
+    "dDurationMs": 6000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "they can do for reflections or\nrefractions if they're semi-transparent",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2792640,
+    "dDurationMs": 5920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "objects rays can refract through\nrefractive objects and again something",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2796880,
+    "dDurationMs": 5439,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "that we can't really do with\nrasterization",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2800079,
+    "dDurationMs": 6801,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "they can handle shadows very nice\nlooking realistic shadows",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2804560,
+    "dDurationMs": 7200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "even soft shadows we can get with with\nray tracing realistic elimination i'm",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2809680,
+    "dDurationMs": 5040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "talking about global illumination here\nthat's the",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2812720,
+    "dDurationMs": 6080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "the idea that light bounces off in the\nscene it's a very very important concept",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2816800,
+    "dDurationMs": 6000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "for generating realistic images actually\nvery very important concept so we can",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2820640,
+    "dDurationMs": 8479,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "get realistic elimination so we can\nsolve our rendering equation properly",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2826880,
+    "dDurationMs": 6000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "all right so ray tracing will give us\nthe mechanism",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2830960,
+    "dDurationMs": 5680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "to solve our\nrendering equation",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2834319,
+    "dDurationMs": 6161,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "numerically though but solve our random\nequation properly so we can get very",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2838400,
+    "dDurationMs": 6080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "realistic looking images right that's\nwhere the power of ray racing is",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2842960,
+    "dDurationMs": 6240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "so going back\nand comparing rationalization and ray",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2846480,
+    "dDurationMs": 8480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "tracing again so you can say well okay\nlike if ray chasing is so powerful why",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2852880,
+    "dDurationMs": 6959,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "why are we using rasterization z buffer\nrasterization on all our gpus not ray",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2857200,
+    "dDurationMs": 5760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "tracing what's what's the deal\nnow you might have heard some gpus today",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2862079,
+    "dDurationMs": 5040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "are\nsort of giving us some limited form of",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2865119,
+    "dDurationMs": 6000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ray tracing but they're still designed\nfor rasterization they still do",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2868960,
+    "dDurationMs": 5680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "rasterization the graphics api still\nworks with rasterization even though",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2872960,
+    "dDurationMs": 5440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "they have some ray tracing capabilities\ni'll tell you more about that in a",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2876480,
+    "dDurationMs": 8560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "little bit but they are designed for\nrasterization the reason for that is",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2881680,
+    "dDurationMs": 7200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "rasterization is fast ray tracing is\nslow",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2886480,
+    "dDurationMs": 5839,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "and here's why because for each\nprimitive",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2890079,
+    "dDurationMs": 7601,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "find the pixel samples\nthat's a very fast operation i my pixel",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2895760,
+    "dDurationMs": 6240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "samples are on the grid\ngive me a triangle i can very easily",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2899680,
+    "dDurationMs": 6240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "very very efficiently tell you\nwhere the pixel samples are",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2904319,
+    "dDurationMs": 6961,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "but what's the\noperation inside here",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2908400,
+    "dDurationMs": 8159,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "it's saying for each pixel sample\nfind the closest primitive in my entire",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2915040,
+    "dDurationMs": 7200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "scene definition\nfind the closest primitive well i can",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2919040,
+    "dDurationMs": 6960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "have millions of primitives\ntens of millions of primitives maybe",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2924240,
+    "dDurationMs": 5440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "hundreds of millions of premises in my\nscene",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2927040,
+    "dDurationMs": 8240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "right finding that one primitive that\ncorresponds to that one pixel",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2932640,
+    "dDurationMs": 6640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "that is inherently expensive and i need\nto do that for each one of my pixel",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2937520,
+    "dDurationMs": 3920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "samples\nright",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2940079,
+    "dDurationMs": 3841,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "so that's why\nthis part",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2942559,
+    "dDurationMs": 5280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "is\nis a lot slower",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2945839,
+    "dDurationMs": 6401,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "but the nice thing with another nice\nthing with rasterization",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2949680,
+    "dDurationMs": 4960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "is not just the difference between the\nspeed difference between these two",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2953599,
+    "dDurationMs": 5201,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "operations\nbut also",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2956800,
+    "dDurationMs": 6400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "what's the most expensive thing with\ncomputers today",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2960720,
+    "dDurationMs": 5680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "in today's computers the most expensive\noperation",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2964319,
+    "dDurationMs": 5280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "is not just computation related stuff\nthe most expensive operation in today's",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2968400,
+    "dDurationMs": 5520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "computers\nis data movement",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2971440,
+    "dDurationMs": 5679,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "how you're accessing your data\nand our",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2975119,
+    "dDurationMs": 6720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "data we have\nwe we have large memories in our",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2979359,
+    "dDurationMs": 7601,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "computers today right our drams are\ngiant especially in comparison to how",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2985119,
+    "dDurationMs": 5121,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "big they were in the past\nbut",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2988079,
+    "dDurationMs": 6000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "but drams\nare designed to optimize",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2992559,
+    "dDurationMs": 6961,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "data accesses\nthat are contiguous so if you're",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 2996480,
+    "dDurationMs": 7359,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "accessing your memory linearly\nyou get super high performance out of",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3001599,
+    "dDurationMs": 7201,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "your drams\nbut if you're accessing your memory",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3006640,
+    "dDurationMs": 5840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "randomly because i'm just doing some\nsearch operations i kind of need to",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3010480,
+    "dDurationMs": 6480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "figure out where this thing is\nthis search operation you'll find the",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3014480,
+    "dDurationMs": 6720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "closest primitive is going to be\naccessing the memory sort of randomly",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3019599,
+    "dDurationMs": 5041,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "randomly meaning\num",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3022319,
+    "dDurationMs": 8561,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "in an unpredictable manner from the\nperspective of the memory system and so",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3027760,
+    "dDurationMs": 8480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "the performance of our memory system\nis going to be",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3032960,
+    "dDurationMs": 7840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "sort of uh being hindered as here as\nwell also",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3038480,
+    "dDurationMs": 7119,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "for each sample\ni'm doing the search right for each",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3043040,
+    "dDurationMs": 5600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "sample i am doing this crazy random\nsearch",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3046800,
+    "dDurationMs": 6799,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "uh so instead of\ngoing through all of my scene once in",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3051440,
+    "dDurationMs": 5200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "just one contiguous block\nso",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3054480,
+    "dDurationMs": 6960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "this the speed difference between these\ntwo you know this is fast this is slow",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3058559,
+    "dDurationMs": 9841,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "yes but when you compare\nhow they access our scene data",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3065200,
+    "dDurationMs": 7359,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "the difference is really drastic like\nthe rasterization is",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3070480,
+    "dDurationMs": 5119,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "much more efficient than than ray\ntracing",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3073599,
+    "dDurationMs": 7601,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "when you factor in\nthe fact that rasterization accesses the",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3078160,
+    "dDurationMs": 7679,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "scene in a much more efficient way\nat least for the computers we have today",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3084480,
+    "dDurationMs": 6320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "right\nbut there's a limit to that",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3088640,
+    "dDurationMs": 6479,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "there is a limit to that\nso with ray tracing",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3093359,
+    "dDurationMs": 5841,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "to be able to\nimprove this search operation that if",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3097520,
+    "dDurationMs": 5839,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "i'm going to look at each and every\nprimitive every time i have array this",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3101119,
+    "dDurationMs": 6641,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "is going to be ridiculously slow\nit's going to be we can't do any ray",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3105359,
+    "dDurationMs": 6641,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "tracing if if i'm going to look at each\nand every primitive every time i'm",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3109599,
+    "dDurationMs": 6641,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "looking at array so what we typically do\nwith ray tracing is that we build some",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3114079,
+    "dDurationMs": 6401,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "spatial data structures\nfacial partitioning structures so you",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3118160,
+    "dDurationMs": 7120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "can think of this as like a\na binary search tree if you will",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3122880,
+    "dDurationMs": 7760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "so you build some some tree structures\nthat accelerate this this search",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3127760,
+    "dDurationMs": 6480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "operation find the closest primitive\nby accelerating this",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3132400,
+    "dDurationMs": 6480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "this search operation\nwe can we can access our scene that so",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3137119,
+    "dDurationMs": 5521,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "we don't have to access all of our scene\ndata but then we kind of need to access",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3140800,
+    "dDurationMs": 6480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "our scene data randomly this random\naccess is mostly coming from the fact",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3144480,
+    "dDurationMs": 7280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "that we're using some tree structure to\naccelerate this search operation",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3149920,
+    "dDurationMs": 8800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "but over here there's no such thing like\ni'm linearly looking at my entire entire",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3155280,
+    "dDurationMs": 9200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "scene right so if my scene is containing\na lot of triangles a lot of triangles",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3162480,
+    "dDurationMs": 7440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "at some point graphicalization is going\nto start suffering because it has",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3167599,
+    "dDurationMs": 6561,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "linear complexity\nin terms of the number of primitives i",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3172559,
+    "dDurationMs": 6401,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "have in my scene\nright so it's linear complexity because",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3176400,
+    "dDurationMs": 6959,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "i'm going to rasterize each one of my\nprimitives one by one right it's just me",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3181200,
+    "dDurationMs": 6720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "only going through all of my primitives\nit has linear complexity but",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3186079,
+    "dDurationMs": 6081,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "theoretically speaking\nraytracing actually has sort of",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3189760,
+    "dDurationMs": 6319,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "logarithmic complexity because of the\nthe search trees that we form to",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3194559,
+    "dDurationMs": 6081,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "accelerate this find the closest\nprimitive operation will give us",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3198559,
+    "dDurationMs": 5520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "logarithmic complexity\nin terms of the number of primitives in",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3202960,
+    "dDurationMs": 4399,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "our scene\nright so",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3205440,
+    "dDurationMs": 6240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "as we render\nscenes with more and more complexity",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3209599,
+    "dDurationMs": 7201,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "really really a lot of triangles a lot\nof primitives at some point",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3214160,
+    "dDurationMs": 5919,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ray tracing is going to start catching\nup",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3218160,
+    "dDurationMs": 5840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "people have been making this argument\nfor",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3220880,
+    "dDurationMs": 9520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "a long time but turns out you really\nneed a lot of triangles for for this to",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3227359,
+    "dDurationMs": 6881,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "be actually effective right so\nfor most practical applications",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3232160,
+    "dDurationMs": 6880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "rationalization is still\ngiving us faster rendering performance",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3237680,
+    "dDurationMs": 6399,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "nonetheless\nnonetheless though",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3241440,
+    "dDurationMs": 6720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "as i mentioned earlier with ray tracing\ni can do a lot of things",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3246559,
+    "dDurationMs": 5681,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "a lot of things\nthat help me generate realistic looking",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3251040,
+    "dDurationMs": 5279,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "images\nwith rasterization i have no such thing",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3254640,
+    "dDurationMs": 6240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "this is just doing\nwhat the primary race can do and turns",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3259040,
+    "dDurationMs": 6559,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "out\nwhen you're doing rendering",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3263599,
+    "dDurationMs": 5601,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "uh and when you have these secondary\nrays",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3266720,
+    "dDurationMs": 8000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "to handle all sorts of reflections and\nwhatnot the cost of those secondary rays",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3271839,
+    "dDurationMs": 6720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "is a lot more expensive\nso",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3275760,
+    "dDurationMs": 6480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "this extra cost of\nprimary race for handling what",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3280240,
+    "dDurationMs": 5440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "racialization could do using raytracing\nis",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3283119,
+    "dDurationMs": 7680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "becomes negligible so um\nray tracing is pretty much the standard",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3288319,
+    "dDurationMs": 6480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "for offline high quality rendering today\npartially because of that",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3292799,
+    "dDurationMs": 6881,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "so here are some examples\nthese examples well this this one is",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3296640,
+    "dDurationMs": 7280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "generated using the arnold renderer uh\nthe background i believe in this case uh",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3302079,
+    "dDurationMs": 6561,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "is rendered the rendered part and you\nknow you look at these images they're",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3305760,
+    "dDurationMs": 7039,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "rendered using a lot of rays per pixel\nand in the end you get something that is",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3311040,
+    "dDurationMs": 6319,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "really really difficult to differentiate\nfrom reality right so here's a another",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3315440,
+    "dDurationMs": 6080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "example again using\nthe arnold renderer it's it's",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3319839,
+    "dDurationMs": 5201,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "well it's not possible for me to look at\nthis image and tell you oh like these",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3323359,
+    "dDurationMs": 6000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "things are rendered and these things\nthese other things are obviously",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3327359,
+    "dDurationMs": 5681,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "obviously captured by a camera right\nit's impossible to tell i don't know if",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3331040,
+    "dDurationMs": 5920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "this is actually 100\n100 rendered or maybe",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3335520,
+    "dDurationMs": 3680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "there are there are things here that are\ncaptured in the camera there probably",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3338079,
+    "dDurationMs": 5441,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "there are things in here that capture\nthe camera but i don't know this one i",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3341280,
+    "dDurationMs": 4640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "believe uh this is rendered using vray\nanother great render",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3344960,
+    "dDurationMs": 5839,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "this is\nalso using ray tracing on d-ray",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3348720,
+    "dDurationMs": 8079,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "it's the right trace-based renderer\ni believe this is 100 rendered image um",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3355040,
+    "dDurationMs": 4880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "but maybe i don't know maybe there are a\ncouple of photographs in there in the",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3358160,
+    "dDurationMs": 5199,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "background maybe i don't know but you\nknow the whole point is that you can get",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3361599,
+    "dDurationMs": 5041,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "really super realistic looking images\nand i'm showing you examples from two",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3364799,
+    "dDurationMs": 5520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "renderers here there are a whole bunch\nof ray tracing based renderers because",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3368720,
+    "dDurationMs": 6160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "that is the\nstandard for offline high quality",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3372559,
+    "dDurationMs": 8081,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "rendering computer graphics today\nright but one of the things people do",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3378000,
+    "dDurationMs": 8000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "is that they combine rasterization and\nray tracing so i talked about reyes and",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3384000,
+    "dDurationMs": 5440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "and render men and i told you that\nrender man has now great racing support",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3387839,
+    "dDurationMs": 7280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "because you kind of need to have\nraytracing support to be able to figure",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3392240,
+    "dDurationMs": 7520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "out a solution to the rendering equation\nfor all these secondary rays where",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3397520,
+    "dDurationMs": 5680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "brassicization is not going to help us\nat all",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3400640,
+    "dDurationMs": 7679,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "we will need ray tracing right so this\nis a very typical concept actually back",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3405920,
+    "dDurationMs": 6480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "in the day when race racing was too slow\nto to handle when all of the renders",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3410160,
+    "dDurationMs": 6480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "were using some sort of rasterization\nthis sort of setup was actually quite",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3414319,
+    "dDurationMs": 7040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "common so you would handle all of the\nprimary visibility using rasterization",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3419920,
+    "dDurationMs": 5439,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "some sort of characterization could be z\nbuffer could be a buffer",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3423040,
+    "dDurationMs": 6400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "or reyes and then on top of that you\nwould add ray tracing support for",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3427040,
+    "dDurationMs": 6640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "handling secondary rays that gave you\nreflections refractions shadows and",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3431680,
+    "dDurationMs": 5520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "realistic elimination\nso all these secondary effects were",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3435599,
+    "dDurationMs": 6720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "handled using weight tracing so this is\na very very common setup actually even",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3440000,
+    "dDurationMs": 6400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "today it's used but\nbut",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3444000,
+    "dDurationMs": 6079,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "for most cases\nfor when you're doing high quality",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3448079,
+    "dDurationMs": 6720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "rendering with a really expensive scene\nwith lots and lots of triangles",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3452240,
+    "dDurationMs": 6160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "these secondary race here\nthis is where you spend most of your",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3457040,
+    "dDurationMs": 6640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "render time\nalmost all of your render time is here",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3461839,
+    "dDurationMs": 6801,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "right almost all of your render time is\nhere",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3464880,
+    "dDurationMs": 8000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "so there is no point in doing this\nwith rasterization if you're going to",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3470640,
+    "dDurationMs": 6240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "spend all of your render time in here\nyou might as well handle this part using",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3474960,
+    "dDurationMs": 5040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ray tracing as well\nright so that's",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3478240,
+    "dDurationMs": 6319,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "one of the reasons why\nraytracing is used for rendering",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3482160,
+    "dDurationMs": 7679,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "everything in today's high quality\noffline rendering rendering",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3487839,
+    "dDurationMs": 5841,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "so there's really no point in\ndealing with rationalization also",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3491599,
+    "dDurationMs": 5281,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "remember that rasterization has sort of\ndifferent kind of complexity different",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3495119,
+    "dDurationMs": 7281,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "kind of bottlenecks and when you're\nrendering really really expensive scenes",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3498720,
+    "dDurationMs": 8960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "this may actually be less efficient\nand the way that it uses memory is also",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3504799,
+    "dDurationMs": 6881,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "less efficient also it requires linear\nprojection for example you cannot do",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3509200,
+    "dDurationMs": 5760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "fisheye lenses with lenses with\nrasterization",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3513040,
+    "dDurationMs": 6160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "i can you can reproject the image and\nyou know you can generate an image using",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3517440,
+    "dDurationMs": 4560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "rasterization and then mess with it to\nget some sort of a fisheye effect but",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3520720,
+    "dDurationMs": 6560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "that's not what i'm talking about you\ncannot render a fisheye lens image using",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3525119,
+    "dDurationMs": 5761,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "rasterization but with ray tracing if\nyou handle primary visible using ray",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3528960,
+    "dDurationMs": 7119,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "tracing you can do anything you want so\nit's a lot more powerful and that's why",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3533200,
+    "dDurationMs": 7919,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "high quality offline rendering is done\nusing weight tracing",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3538160,
+    "dDurationMs": 7679,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "now i want to clarify one thing\nabout ray tracing here so this is the",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3543119,
+    "dDurationMs": 6081,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "part where people can get confused about\na little bit",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3547200,
+    "dDurationMs": 6240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "so if you were previously confused don't\nworry about it it's quite normal a lot",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3551359,
+    "dDurationMs": 5480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "of people get confused here so\nyou can implement ray tracing",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3556160,
+    "dDurationMs": 5199,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "in\nsoftware or you can implement raytracing",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3559920,
+    "dDurationMs": 5840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "in hardware\ni mean this is pretty much true for any",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3563440,
+    "dDurationMs": 5520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "algorithm i guess you can have you can\nimplement that",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3566799,
+    "dDurationMs": 7681,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "algorithm by writing a software for it\nor you can design a chip",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3571119,
+    "dDurationMs": 7761,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "a custom chip that does that implements\nthat algorithm for you for example",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3577200,
+    "dDurationMs": 6879,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "our rasterization z-buffer\nrationalization that exists on our gpus",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3581200,
+    "dDurationMs": 7520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "it's implemented in hardware now i we\nhave physical hardware units that does",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3586400,
+    "dDurationMs": 4399,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "the z buffer rasterization for us\nbut",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3589599,
+    "dDurationMs": 4641,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "you could\nyou could do z buffer rasterization in",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3592480,
+    "dDurationMs": 6000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "software as well a lot of software\nrenders that do for example a buffer",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3596480,
+    "dDurationMs": 6240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "they handle rationalization in software\nsame goes for ray tracing you can then",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3601040,
+    "dDurationMs": 4400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "you can implement it in software you can\nimplement in hardware",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3604400,
+    "dDurationMs": 5840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "now\nour software can be designed to run on",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3608000,
+    "dDurationMs": 6079,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "the cpu which is quite typical right\ntypically that's what we do",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3611920,
+    "dDurationMs": 4639,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "but i can also write software that runs\non the gpu",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3615680,
+    "dDurationMs": 6720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "so\nwhen i talk about ray tracing on the gpu",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3620319,
+    "dDurationMs": 9201,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "that might mean that i'm writing some\nsoftware that runs on the gpu",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3625520,
+    "dDurationMs": 8400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "or it might mean that my my gpu has\nspecific soft hardware support for ray",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3632799,
+    "dDurationMs": 6241,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "tracing\nin which case ray tracing runs on that",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3636160,
+    "dDurationMs": 7120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "specific physical hardware unit\nthat sort of accelerates ray tracing so",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3642319,
+    "dDurationMs": 6161,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "those are\ntwo different concepts i just wanted to",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3645200,
+    "dDurationMs": 8159,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "clarify this for our upcoming project\nabout ray tracing we're going to do ray",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3651200,
+    "dDurationMs": 6800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "tracing on the gpu\nbut we're going to do it in the software",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3655760,
+    "dDurationMs": 6480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "we're actually going to do ray tracing\nwithin a fragment shader",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3660880,
+    "dDurationMs": 5360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "so it's going to be kind of\na funny way of implementing ray tracing",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3664559,
+    "dDurationMs": 4641,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "i'll talk more about that later it's\ngoing to be a very cool project i'm",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3667440,
+    "dDurationMs": 5440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "actually quite excited about that\nso this is what we're going to do we're",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3670880,
+    "dDurationMs": 7760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "not going to be doing this gpu ray\ntracing using the hardware units that",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3675920,
+    "dDurationMs": 6560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "exist on some modern gpus we're not\ngoing to be doing that that's uh that's",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3680240,
+    "dDurationMs": 5440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "a very different thing right\nand",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3683680,
+    "dDurationMs": 4480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "i i can talk about that as well but\nthat's that's that's not what we will be",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3687359,
+    "dDurationMs": 4561,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "doing\nso that is that would be using",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3690400,
+    "dDurationMs": 5520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "physical heart rate units that does the\nrate racing for us but instead we will",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3693839,
+    "dDurationMs": 6401,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "actually be implementing great tracing\nourselves in software but our software",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3698319,
+    "dDurationMs": 6961,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "will be running on gpu\nokay so that's the distinction now i",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3702319,
+    "dDurationMs": 5921,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "also put here in hardware gpu ray\ntracing",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3706240,
+    "dDurationMs": 5280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "you might have heard raytracing on the\ngpu is something that exists today",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3710720,
+    "dDurationMs": 4639,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "now\nthe thing is",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3713440,
+    "dDurationMs": 7200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "the thing is\nthis is ray tracing support for gpus but",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3719760,
+    "dDurationMs": 5680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "the\nthe amount of ray tracing we can do on",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3722640,
+    "dDurationMs": 8479,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "the gpu is somewhat limited again gpus\nare designed to do rasterization",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3728720,
+    "dDurationMs": 7839,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "they can do ray tracing but this sort of\nray tracing is more in line with",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3733920,
+    "dDurationMs": 7119,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "to be to handle secondary effects\nright so we expect to handle primary",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3738640,
+    "dDurationMs": 6080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "visibility using rasterization and we\nwant to add the secondary effects using",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3743440,
+    "dDurationMs": 4960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ray tracing we don't want to handle the\nprimary visibility using ray tracing",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3746319,
+    "dDurationMs": 7280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "just yet because ray tracing is still\nexpensive it's still a little too",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3750960,
+    "dDurationMs": 7040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "expensive and we get better performance\nwhen we use it together with",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3754880,
+    "dDurationMs": 8080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "rasterization on the gpu so that's what\npeople prefer to do",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3760240,
+    "dDurationMs": 6640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "here now in at the university of utah\nand the hardware ray tracing group we",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3765039,
+    "dDurationMs": 7121,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "are working on\nnew type of gpus that are designed for",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3769839,
+    "dDurationMs": 5441,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ray tracing and ray tracing only so i'm\na proud member of that group we've been",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3773440,
+    "dDurationMs": 4320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "working on this this project for quite a\nfew years now we have some really really",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3776640,
+    "dDurationMs": 5040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "successful\nprojects that manage to",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3779920,
+    "dDurationMs": 4960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "achieve higher performance than existing\ngpus",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3782799,
+    "dDurationMs": 5921,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "so i yeah i had to mention that but it's\nthis is not a product that exists right",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3786799,
+    "dDurationMs": 4800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "this is this is just uh some some\nresearch project",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3790079,
+    "dDurationMs": 5280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "where figuring out different ways of\ndesigning the gpus throw away all the",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3793920,
+    "dDurationMs": 7520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "rasterization related stuff that we\ndon't need and design a gpu around",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3798720,
+    "dDurationMs": 6720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "raytracing only actually our gpus run c\nplus plus code",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3803680,
+    "dDurationMs": 5280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "so that's one of the nice things about\nit so just wanted to mention that",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3807440,
+    "dDurationMs": 5440,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "because you know i've been working on\nthat project for quite some time and",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3810799,
+    "dDurationMs": 6800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "actually people who previously worked on\nthis project at the university of utah",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3814480,
+    "dDurationMs": 7280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "went on to the industry and spearheaded\nthe efforts in the industry that gave us",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3819520,
+    "dDurationMs": 6400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "the gpu retracing hardware we have today\nso it's a yet another graphics thing",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3824640,
+    "dDurationMs": 4640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "that sort of\nspun out of",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3827280,
+    "dDurationMs": 5920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "the university of utah\njust have to mention that all right",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3831520,
+    "dDurationMs": 6480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "so that's um\nwhat i plan to talk about",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3835839,
+    "dDurationMs": 7681,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "today\nthis is where i am going to to end it",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3841760,
+    "dDurationMs": 3839,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "and all right i'll end it here thank you\nall for",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3844640,
+    "dDurationMs": 7320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "joining\nand i'll see you all next time so i'll",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3848720,
+    "dDurationMs": 3240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "see you then",
+      "acAsrConf": 255
+    } ]
+  }, {
+    "tStartMs": 3853119,
+    "dDurationMs": 2081,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "you",
+      "acAsrConf": 255
+    } ]
+  } ]
+}
