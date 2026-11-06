@@ -119,3 +119,43 @@ func (e *XMLExporter) Export(data ExportData) ([]byte, error) {
 
 	return xml.MarshalIndent(wrapper, "", "  ")
 }
+
+// TXTExporter exports ExportData as plain text.
+type TXTExporter struct{}
+
+func (e *TXTExporter) Export(data ExportData) ([]byte, error) {
+	var buf strings.Builder
+	for k, v := range data {
+		buf.WriteString(fmt.Sprintf("%s: %v\n", k, v))
+	}
+	return []byte(buf.String()), nil
+}
+
+// LinksOnlyExporter is a wrapper that extracts only links.
+type LinksOnlyExporter struct {
+	Base Exporter
+}
+
+func (e *LinksOnlyExporter) Export(data ExportData) ([]byte, error) {
+	// Simple extraction logic: look for "links" or "description_links" in ExportData
+	filteredData := ExportData{}
+	if links, ok := data["links"]; ok {
+		filteredData["links"] = links
+	} else if links, ok := data["description_links"]; ok {
+		filteredData["links"] = links
+	}
+	return e.Base.Export(filteredData)
+}
+
+// TitlesOnlyExporter is a wrapper that extracts only titles.
+type TitlesOnlyExporter struct {
+	Base Exporter
+}
+
+func (e *TitlesOnlyExporter) Export(data ExportData) ([]byte, error) {
+	filteredData := ExportData{}
+	if title, ok := data["title"]; ok {
+		filteredData["title"] = title
+	}
+	return e.Base.Export(filteredData)
+}

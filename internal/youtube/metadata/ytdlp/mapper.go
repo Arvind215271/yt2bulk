@@ -22,33 +22,48 @@ func MapVideo(meta YTOutput) youtube.Video {
 	}
 
 	return youtube.Video{
-		ID:                meta.ID,
-		Title:             meta.Title,
-		Description:       meta.Description,
-		DurationSeconds:   durationSeconds,
-		DurationMinutes:   duration.Minutes(),
-		DurationTimestamp: durationTimestamp,
-		Duration:          durationTimestamp,
-		ViewCount:         meta.ViewCount,
-		LikeCount:         meta.LikeCount,
-		CommentCount:      meta.CommentCount,
-		ChannelTitle:      meta.Channel,
-		ChannelID:         meta.ChannelID,
-		Thumbnails:        mapThumbnails(meta),
-		Tags:              meta.Tags,
-		CategoryID:        "", // Need to map categories if available
-		PrivacyStatus:     meta.Availability,
-		SubtitleMetadata:  mapSubtitleMetadata(meta),
+		ID:                   meta.ID,
+		Title:                meta.Title,
+		Description:          meta.Description,
+		DurationSeconds:      durationSeconds,
+		DurationMinutes:      duration.Minutes(),
+		DurationTimestamp:    durationTimestamp,
+		Duration:             durationTimestamp,
+		ViewCount:            meta.ViewCount,
+		LikeCount:            meta.LikeCount,
+		CommentCount:         meta.CommentCount,
+		ChannelTitle:         meta.Channel,
+		ChannelID:            meta.ChannelID,
+		Thumbnails:           mapThumbnails(meta),
+		Tags:                 meta.Tags,
+		CategoryID:           "", // Need to map categories if available
+		PrivacyStatus:        meta.Availability,
+		Availability:         meta.Availability,
+		LiveBroadcastStatus:  meta.LiveStatus,
+		ChannelFollowerCount: meta.ChannelFollowerCount,
+		SubtitleMetadata:     mapSubtitleMetadata(meta),
+		PublishedAt:          parseUploadDate(meta.UploadDate),
 	}
+}
+
+func parseUploadDate(dateStr string) time.Time {
+	if len(dateStr) == 8 {
+		t, err := time.Parse("20060102", dateStr)
+		if err == nil {
+			return t
+		}
+	}
+	return time.Time{}
 }
 
 func mapThumbnails(meta YTOutput) []youtube.Thumbnail {
 	var thumbnails []youtube.Thumbnail
 	for _, th := range meta.Thumbnails {
 		thumbnails = append(thumbnails, youtube.Thumbnail{
-			URL:    th.URL,
-			Width:  th.Width,
-			Height: th.Height,
+			URL:        th.URL,
+			Width:      th.Width,
+			Height:     th.Height,
+			Resolution: th.Resolution,
 		})
 	}
 	if len(thumbnails) == 0 && meta.Thumbnail != "" {

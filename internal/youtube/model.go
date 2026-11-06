@@ -34,9 +34,10 @@ type Error struct {
 
 // Thumbnail represents a video or playlist thumbnail image at a specific resolution.
 type Thumbnail struct {
-	URL    string `json:"url"`
-	Width  int    `json:"width,omitempty"`
-	Height int    `json:"height,omitempty"`
+	URL        string `json:"url"`
+	Width      int    `json:"width,omitempty"`
+	Height     int    `json:"height,omitempty"`
+	Resolution string `json:"resolution,omitempty"`
 }
 
 // PlaylistItem is a lightweight snapshot returned by the playlist API.
@@ -181,8 +182,9 @@ type Video struct {
 	PublishedAt time.Time `json:"published_at"`
 
 	// Channel
-	ChannelID    string `json:"channel_id"`
-	ChannelTitle string `json:"channel_title"`
+	ChannelID            string `json:"channel_id"`
+	ChannelTitle         string `json:"channel_title"`
+	ChannelFollowerCount int64  `json:"channel_follower_count,omitempty"`
 
 	// Statistics
 	ViewCount    uint64 `json:"view_count"`
@@ -219,6 +221,7 @@ type Video struct {
 	CaptionAvailable    bool        `json:"caption_available"`
 	PrivacyStatus       string      `json:"privacy_status"`
 	LiveBroadcastStatus string      `json:"live_broadcast_status"`
+	Availability        string      `json:"availability"`
 
 	// Errors
 	Errors []Error `json:"errors,omitempty"`

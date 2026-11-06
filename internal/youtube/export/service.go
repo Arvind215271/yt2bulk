@@ -29,6 +29,16 @@ func NewService(logger *logger.Logger) *Service {
 	s.RegisterExporter(FormatExcel, &ExcelExporter{})
 	s.RegisterExporter(FormatYAML, &YAMLExporter{})
 	s.RegisterExporter(FormatXML, &XMLExporter{})
+	s.RegisterExporter(FormatTXT, &TXTExporter{})
+
+	s.RegisterExporter(FormatLinksTXT, &LinksOnlyExporter{Base: &TXTExporter{}})
+	s.RegisterExporter(FormatLinksCSV, &LinksOnlyExporter{Base: &CSVExporter{}})
+	s.RegisterExporter(FormatLinksJSON, &LinksOnlyExporter{Base: &JSONExporter{Pretty: true}})
+
+	s.RegisterExporter(FormatTitlesTXT, &TitlesOnlyExporter{Base: &TXTExporter{}})
+	s.RegisterExporter(FormatTitlesCSV, &TitlesOnlyExporter{Base: &CSVExporter{}})
+	s.RegisterExporter(FormatTitlesJSON, &TitlesOnlyExporter{Base: &JSONExporter{Pretty: true}})
+
 	return s
 }
 

@@ -2,26 +2,28 @@ package fields
 
 // Field constants
 const (
-	FieldID                  = "id"
-	FieldErrors              = "errors"
-	FieldTitle               = "title"
-	FieldDescription         = "description"
-	FieldChannelID           = "channel_id"
-	FieldChannelTitle        = "channel_title"
-	FieldThumbnails          = "thumbnails"
-	FieldPublishedAt         = "published_at"
-	FieldDuration            = "duration"
-	FieldDurationSeconds     = "duration_seconds"
-	FieldDurationMinutes     = "duration_minutes"
-	FieldDurationTimestamp   = "duration_timestamp"
-	FieldViewCount           = "view_count"
-	FieldLikeCount           = "like_count"
-	FieldCommentCount        = "comment_count"
-	FieldTags                = "tags"
-	FieldCategoryID          = "category_id"
-	FieldCaptionAvailable    = "caption_available"
-	FieldPrivacyStatus       = "privacy_status"
-	FieldLiveBroadcastStatus = "live_broadcast_status"
+	FieldID                   = "id"
+	FieldErrors               = "errors"
+	FieldTitle                = "title"
+	FieldDescription          = "description"
+	FieldChannelID            = "channel_id"
+	FieldChannelTitle         = "channel_title"
+	FieldThumbnails           = "thumbnails"
+	FieldPublishedAt          = "published_at"
+	FieldDuration             = "duration"
+	FieldDurationSeconds      = "duration_seconds"
+	FieldDurationMinutes      = "duration_minutes"
+	FieldDurationTimestamp    = "duration_timestamp"
+	FieldViewCount            = "view_count"
+	FieldLikeCount            = "like_count"
+	FieldCommentCount         = "comment_count"
+	FieldTags                 = "tags"
+	FieldCategoryID           = "category_id"
+	FieldCaptionAvailable     = "caption_available"
+	FieldPrivacyStatus        = "privacy_status"
+	FieldLiveBroadcastStatus  = "live_broadcast_status"
+	FieldAvailability         = "availability"
+	FieldChannelFollowerCount = "channel_follower_count"
 
 	FieldDescriptionChapters = "description_chapters"
 	FieldDescriptionLinks    = "description_links"
@@ -135,6 +137,16 @@ var Registry = map[string]FieldDefinition{
 	},
 	FieldLiveBroadcastStatus: {
 		Name:    FieldLiveBroadcastStatus,
+		Group:   GroupMetadata,
+		Default: true,
+	},
+	FieldAvailability: {
+		Name:    FieldAvailability,
+		Group:   GroupMetadata,
+		Default: true,
+	},
+	FieldChannelFollowerCount: {
+		Name:    FieldChannelFollowerCount,
 		Group:   GroupMetadata,
 		Default: true,
 	},

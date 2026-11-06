@@ -8,12 +8,19 @@ import (
 type Format string
 
 const (
-	FormatJSON     Format = "json"
-	FormatCSV      Format = "csv"
-	FormatMarkdown Format = "markdown"
-	FormatExcel    Format = "excel"
-	FormatYAML     Format = "yaml"
-	FormatXML      Format = "xml"
+	FormatJSON       Format = "json"
+	FormatCSV        Format = "csv"
+	FormatMarkdown   Format = "markdown"
+	FormatExcel      Format = "excel"
+	FormatYAML       Format = "yaml"
+	FormatXML        Format = "xml"
+	FormatTXT        Format = "txt"
+	FormatLinksTXT   Format = "links-txt"
+	FormatLinksCSV   Format = "links-csv"
+	FormatLinksJSON  Format = "links-json"
+	FormatTitlesTXT  Format = "titles-txt"
+	FormatTitlesCSV  Format = "titles-csv"
+	FormatTitlesJSON Format = "titles-json"
 )
 
 type ExportData map[string]any

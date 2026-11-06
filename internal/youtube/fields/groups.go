@@ -29,6 +29,8 @@ var (
 		FieldCaptionAvailable,
 		FieldPrivacyStatus,
 		FieldLiveBroadcastStatus,
+		FieldAvailability,
+		FieldChannelFollowerCount,
 	}
 
 	DescriptionFields = []string{
@@ -46,4 +48,3 @@ var (
 		FieldTranscriptSignal,
 	}
 )
-

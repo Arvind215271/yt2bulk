@@ -3,8 +3,8 @@
 package description
 
 import (
-	"testing"
 	"reflect"
+	"testing"
 )
 
 func TestExtractChapters(t *testing.T) {
@@ -14,8 +14,8 @@ func TestExtractChapters(t *testing.T) {
 		expected Chapters
 	}{
 		{
-			name:  "empty description",
-			input: "",
+			name:     "empty description",
+			input:    "",
 			expected: Chapters{},
 		},
 		{
@@ -144,8 +144,6 @@ func TestChapters_IsValid(t *testing.T) {
 	}
 }
 
-
-
 func TestChapters_Text(t *testing.T) {
 	tests := []struct {
 		name     string
@@ -207,7 +205,6 @@ func TestChapters_Text(t *testing.T) {
 	}
 }
 
-
 func TestChapters_Titles(t *testing.T) {
 	tests := []struct {
 		name     string
@@ -266,5 +263,83 @@ Setup`,
 				)
 			}
 		})
+	}
+}
+
+func TestProcessDescription_Hashtags(t *testing.T) {
+	tests := []struct {
+		name             string
+		input            string
+		expectedHashtags []string
+		expectedCount    map[string]int
+	}{
+		{
+			name:             "no hashtags",
+			input:            "This is a normal description.",
+			expectedHashtags: nil,
+			expectedCount:    map[string]int{},
+		},
+		{
+			name:             "simple hashtags",
+			input:            "Check out #golang and #programming.",
+			expectedHashtags: []string{"#golang", "#programming"},
+			expectedCount:    map[string]int{"#golang": 1, "#programming": 1},
+		},
+		{
+			name:             "deduplication and counting",
+			input:            "#golang is great, #golang is powerful.",
+			expectedHashtags: []string{"#golang"},
+			expectedCount:    map[string]int{"#golang": 2},
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			result := ProcessDescription(tt.input)
+
+			if len(result.Hashtags.Hashtags) != len(tt.expectedHashtags) {
+				t.Fatalf("expected %d hashtags, got %d", len(tt.expectedHashtags), len(result.Hashtags.Hashtags))
+			}
+
+			for _, h := range tt.expectedHashtags {
+				found := false
+				for _, resH := range result.Hashtags.Hashtags {
+					if resH == h {
+						found = true
+						break
+					}
+				}
+				if !found {
+					t.Fatalf("expected hashtag %s not found", h)
+				}
+			}
+
+			if !reflect.DeepEqual(result.Hashtags.Count, tt.expectedCount) {
+				t.Fatalf("expected count %v, got %v", tt.expectedCount, result.Hashtags.Count)
+			}
+		})
+	}
+}
+
+func TestProcessDescription_Preservation(t *testing.T) {
+	input := `0:00 Introduction
+Check out https://example.com for more info.
+2:14 Deep Dive #golang #code
+https://golang.org/doc`
+
+	result := ProcessDescription(input)
+
+	// Verify links preservation
+	expectedLinks := []string{"https://example.com", "https://golang.org/doc"}
+	if !reflect.DeepEqual(result.Links, expectedLinks) {
+		t.Fatalf("expected links %v, got %v", expectedLinks, result.Links)
+	}
+
+	// Verify chapter timestamps preservation
+	if len(result.Chapters.List) != 2 {
+		t.Fatalf("expected 2 chapters, got %d", len(result.Chapters.List))
+	}
+	if result.Chapters.List[0].Timestamp != "0:00" || result.Chapters.List[1].Timestamp != "2:14" {
+		t.Fatalf("expected timestamps 0:00 and 2:14, got %s and %s", result.Chapters.List[0].Timestamp, result.Chapters.List[1].Timestamp)
 	}
 }
